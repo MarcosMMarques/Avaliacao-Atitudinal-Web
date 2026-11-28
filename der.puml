@@ -1,0 +1,336 @@
+@startuml Ethos_DER_PostgreSQL
+!theme plain
+skinparam backgroundColor #FFFFFF
+scale max 3400*2400
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 11
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 75
+skinparam padding 4
+hide empty methods
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    HeaderBackgroundColor #DBEAFE
+    FontColor #0F172A
+    BorderColor #1E3A8A
+    BorderThickness 1.5
+    ArrowColor #334155
+    ArrowFontColor #0F172A
+    ArrowFontSize 10
+}
+
+title **Ethos — Diagrama Entidade-Relacionamento (DER · PostgreSQL)**\nTodas as tabelas possuem id UUID PRIMARY KEY e created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+
+entity "usuarios" as usuarios <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * nome : VARCHAR(150) <<NOT NULL>>
+    * email : VARCHAR(255) <<UNIQUE, NOT NULL>>
+    * senha_hash : TEXT <<NOT NULL>>
+    * ativo : BOOLEAN <<NOT NULL, DEFAULT true>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_usuarios_email (email)
+}
+
+entity "alunos" as alunos <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK, UNIQUE, NOT NULL, ON DELETE CASCADE>>
+    * turma_id : UUID <<FK, NOT NULL>>
+    * matricula : VARCHAR(30) <<UNIQUE, NOT NULL>>
+    * turma_codigo : VARCHAR(30) <<NOT NULL>>
+    * status : VARCHAR(20) <<NOT NULL, CHECK (active, in_monitoring, transferred, inactive)>>
+    * nivel_alerta : VARCHAR(15) <<NOT NULL, CHECK (NORMAL, ATENCAO, PRIORITARIO)>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<UNIQUE>> uq_alunos_matricula (matricula)
+    <<INDEX>> idx_alunos_turma_id (turma_id)
+    <<INDEX>> idx_alunos_status (status)
+    <<INDEX>> idx_alunos_nivel_alerta (nivel_alerta)
+}
+
+entity "professores" as professores <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK, UNIQUE, NOT NULL, ON DELETE CASCADE>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+}
+
+entity "coordenadores" as coordenadores <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK, UNIQUE, NOT NULL, ON DELETE CASCADE>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+}
+
+entity "responsaveis" as responsaveis <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK, UNIQUE, NOT NULL, ON DELETE CASCADE>>
+    * telefone : VARCHAR(25) <<NOT NULL>>
+    * parentesco : VARCHAR(40) <<NOT NULL>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+}
+
+entity "responsaveis_alunos" as responsaveis_alunos <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * responsavel_id : UUID <<FK, NOT NULL, ON DELETE CASCADE>>
+    * aluno_id : UUID <<FK, NOT NULL, ON DELETE CASCADE>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<UNIQUE>> uq_responsavel_aluno (responsavel_id, aluno_id)
+    <<INDEX>> idx_resp_alunos_aluno (aluno_id)
+}
+
+entity "turmas" as turmas <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * nome : VARCHAR(80) <<NOT NULL>>
+    * serie : CHAR(1) <<NOT NULL, CHECK (serie IN ('A', 'B', 'C', 'D'))>>
+    * ano_letivo : INTEGER <<NOT NULL>>
+    * turno : VARCHAR(20) <<NOT NULL>>
+    * ativa : BOOLEAN <<NOT NULL, DEFAULT true>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<UNIQUE>> uq_turma_nome_serie_ano (nome, serie, ano_letivo)
+    <<INDEX>> idx_turmas_ano_ativa (ano_letivo, ativa)
+}
+
+entity "disciplinas" as disciplinas <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * codigo : VARCHAR(20) <<UNIQUE, NOT NULL>>
+    * nome : VARCHAR(120) <<NOT NULL>>
+    * carga_horaria : INTEGER <<NOT NULL, CHECK (carga_horaria > 0)>>
+    * ativa : BOOLEAN <<NOT NULL, DEFAULT true>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_disciplinas_nome (nome)
+}
+
+entity "ofertas" as ofertas <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * turma_id : UUID <<FK, NOT NULL>>
+    * disciplina_id : UUID <<FK, NOT NULL>>
+    * professor_id : UUID <<FK, NOT NULL>>
+    * ano_letivo : INTEGER <<NOT NULL>>
+    * periodo_letivo : SMALLINT <<NOT NULL, CHECK (periodo_letivo BETWEEN 1 AND 4)>>
+    * horario : VARCHAR(60) <<NOT NULL>>
+    * ativa : BOOLEAN <<NOT NULL, DEFAULT true>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<UNIQUE>> uq_oferta_turma_disc_bim (turma_id, disciplina_id, ano_letivo, periodo_letivo)
+    <<INDEX>> idx_ofertas_turma_id (turma_id)
+    <<INDEX>> idx_ofertas_professor_id (professor_id)
+    <<INDEX>> idx_ofertas_disciplina_id (disciplina_id)
+}
+
+entity "categorias" as categorias <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * coordenador_id : UUID <<FK, NULL>>
+    * nome : VARCHAR(80) <<UNIQUE, NOT NULL>>
+    * descricao : TEXT <<NOT NULL>>
+    * ordem_exibicao : SMALLINT <<NOT NULL>>
+    * ativa : BOOLEAN <<NOT NULL, DEFAULT true>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_categorias_ordem_ativa (ativa, ordem_exibicao)
+}
+
+entity "avaliacoes_atitudinais" as avaliacoes <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * turma_id : UUID <<FK, NOT NULL>>
+    * aluno_id : UUID <<FK, NOT NULL>>
+    * professor_id : UUID <<FK, NOT NULL>>
+    * categoria_id : UUID <<FK, NOT NULL>>
+    * data_avaliacao : DATE <<NOT NULL>>
+    * tipo_observacao : VARCHAR(25) <<NOT NULL, CHECK (DESTAQUE, EM_DESENVOLVIMENTO, PRECISA_DE_APOIO)>>
+    * observacao : TEXT <<NULL>>
+    * desfeita : BOOLEAN <<NOT NULL, DEFAULT false>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_avaliacoes_aluno_data (aluno_id, data_avaliacao)
+    <<INDEX>> idx_avaliacoes_turma_data (turma_id, data_avaliacao)
+    <<INDEX>> idx_avaliacoes_categoria (categoria_id)
+    <<INDEX>> idx_avaliacoes_professor (professor_id)
+}
+
+entity "pareceres_estudantes" as pareceres <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * avaliacao_id : UUID <<FK, UNIQUE, NOT NULL, ON DELETE CASCADE>>
+    * aluno_id : UUID <<FK, NOT NULL>>
+    * conteudo : TEXT <<NOT NULL>>
+    * data_envio : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * lido_pelo_professor : BOOLEAN <<NOT NULL, DEFAULT false>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_pareceres_aluno_id (aluno_id)
+}
+
+entity "autoavaliacoes" as autoavaliacoes <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * aluno_id : UUID <<FK, NOT NULL>>
+    * professor_id : UUID <<FK, NOT NULL>>
+    * periodo_referencia : VARCHAR(50) <<NOT NULL>>
+    * data_aplicacao : DATE <<NOT NULL>>
+    * data_resposta : TIMESTAMPTZ <<NULL>>
+    * concluida : BOOLEAN <<NOT NULL, DEFAULT false>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_autoaval_aluno_periodo (aluno_id, periodo_referencia)
+}
+
+entity "itens_autoavaliacao" as itens_autoavaliacao <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * autoavaliacao_id : UUID <<FK, NOT NULL, ON DELETE CASCADE>>
+    * categoria_id : UUID <<FK, NOT NULL>>
+    * nivel_percebido : VARCHAR(25) <<NOT NULL, CHECK (DESTAQUE, EM_DESENVOLVIMENTO, PRECISA_DE_APOIO)>>
+    * reflexao : TEXT <<NULL>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<UNIQUE>> uq_item_autoaval_cat (autoavaliacao_id, categoria_id)
+}
+
+entity "devolutivas_individuais" as devolutivas <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * professor_id : UUID <<FK, NOT NULL>>
+    * aluno_id : UUID <<FK, NOT NULL>>
+    * ponto_forte : TEXT <<NOT NULL>>
+    * proximo_passo : TEXT <<NOT NULL>>
+    * compartilhada_com_responsaveis : BOOLEAN <<NOT NULL, DEFAULT false>>
+    * ciente_responsavel : BOOLEAN <<NOT NULL, DEFAULT false>>
+    * data_ciencia_responsavel : TIMESTAMPTZ <<NULL>>
+    * data_envio : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_devolutivas_aluno_id (aluno_id)
+}
+
+entity "devolutivas_responsaveis" as devolutivas_resp <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * devolutiva_id : UUID <<FK, NOT NULL, ON DELETE CASCADE>>
+    * responsavel_id : UUID <<FK, NOT NULL, ON DELETE CASCADE>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<UNIQUE>> uq_devolutiva_responsavel (devolutiva_id, responsavel_id)
+}
+
+entity "sinais_alerta_precoce" as sinais <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * aluno_id : UUID <<FK, NOT NULL, ON DELETE CASCADE>>
+    * categoria_id : UUID <<FK, NOT NULL>>
+    * regra_acionada : VARCHAR(160) <<NOT NULL>>
+    * quantidade_registros_apoio : INTEGER <<NOT NULL, CHECK (quantidade_registros_apoio >= 2)>>
+    * janela_semanas : SMALLINT <<NOT NULL, DEFAULT 4>>
+    * ativo : BOOLEAN <<NOT NULL, DEFAULT true>>
+    * data_deteccao : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * data_encerramento : TIMESTAMPTZ <<NULL>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_sinais_aluno_ativo (aluno_id, ativo)
+}
+
+entity "intervencoes_pedagogicas" as intervencoes <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * aluno_id : UUID <<FK, NOT NULL>>
+    * coordenador_id : UUID <<FK, NOT NULL>>
+    * nivel : VARCHAR(25) <<NOT NULL, CHECK (NIVEL_1_UNIVERSAL, NIVEL_2_DIRECIONADO, NIVEL_3_INTENSIVO)>>
+    * descricao_acao : TEXT <<NOT NULL>>
+    * encaminhamento : TEXT <<NULL>>
+    * status : VARCHAR(20) <<NOT NULL, CHECK (PLANEJADA, EM_ANDAMENTO, CONCLUIDA)>>
+    * data_inicio : DATE <<NOT NULL>>
+    * data_conclusao : DATE <<NULL>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * updated_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_intervencoes_aluno_status (aluno_id, status)
+}
+
+entity "registros_auditoria" as auditoria <<table >> {
+    * **id** : UUID <<PK>>
+    --
+    * aluno_id : UUID <<FK, NOT NULL>>
+    * coordenador_id : UUID <<FK, NOT NULL>>
+    * acao_realizada : VARCHAR(120) <<NOT NULL>>
+    * justificativa_acesso : TEXT <<NOT NULL>>
+    * perfil_acesso : VARCHAR(50) <<NOT NULL>>
+    * data_hora : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    * created_at : TIMESTAMPTZ <<NOT NULL, DEFAULT now()>>
+    --
+    <<INDEX>> idx_auditoria_aluno_created (aluno_id, created_at)
+}
+
+' ==================== RELACIONAMENTOS FK (PÉ DE GALINHA) ====================
+usuarios ||--o| alunos : "usuario_id (CASCADE)"
+usuarios ||--o| professores : "usuario_id (CASCADE)"
+usuarios ||--o| coordenadores : "usuario_id (CASCADE)"
+usuarios ||--o| responsaveis : "usuario_id (CASCADE)"
+
+turmas ||--|{ alunos : "turma_id"
+turmas ||--|{ ofertas : "turma_id"
+disciplinas ||--|{ ofertas : "disciplina_id"
+professores ||--|{ ofertas : "professor_id"
+
+turmas ||--o{ avaliacoes : "turma_id"
+alunos ||--o{ avaliacoes : "aluno_id"
+professores ||--o{ avaliacoes : "professor_id"
+categorias ||--o{ avaliacoes : "categoria_id"
+
+avaliacoes ||--o| pareceres : "avaliacao_id (CASCADE)"
+alunos ||--o{ pareceres : "aluno_id"
+
+responsaveis ||--|{ responsaveis_alunos : "responsavel_id (CASCADE)"
+alunos ||--o{ responsaveis_alunos : "aluno_id (CASCADE)"
+
+professores ||--o{ devolutivas : "professor_id"
+alunos ||--o{ devolutivas : "aluno_id"
+devolutivas ||--o{ devolutivas_resp : "devolutiva_id (CASCADE)"
+responsaveis ||--o{ devolutivas_resp : "responsavel_id (CASCADE)"
+
+professores ||--o{ autoavaliacoes : "professor_id"
+alunos ||--o{ autoavaliacoes : "aluno_id"
+autoavaliacoes ||--|{ itens_autoavaliacao : "autoavaliacao_id (CASCADE)"
+categorias ||--o{ itens_autoavaliacao : "categoria_id"
+
+coordenadores ||--o{ categorias : "coordenador_id"
+alunos ||--o{ sinais : "aluno_id (CASCADE)"
+categorias ||--o{ sinais : "categoria_id"
+
+alunos ||--o{ intervencoes : "aluno_id"
+coordenadores ||--o{ intervencoes : "coordenador_id"
+
+alunos ||--o{ auditoria : "aluno_id"
+coordenadores ||--o{ auditoria : "coordenador_id"
+
+@enduml

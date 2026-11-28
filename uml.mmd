@@ -1,0 +1,196 @@
+classDiagram
+    direction TB
+
+    class Usuario {
+        <<abstract>>
+        +Texto nome
+        +Texto email
+        +Texto senha
+        +Booleano ativo
+    }
+
+    class Aluno {
+        +Texto matricula
+        +Texto turma
+        +StatusAluno status
+        +NivelAlerta nivelAlerta
+    }
+
+    class Professor
+
+    class Coordenador
+
+    class Responsavel {
+        +Texto telefone
+        +Texto parentesco
+    }
+
+    class Turma {
+        +Texto nome
+        +SerieTurma serie
+        +Inteiro anoLetivo
+        +Texto turno
+        +Booleano ativa
+    }
+
+    class Disciplina {
+        +Texto codigo
+        +Texto nome
+        +Inteiro cargaHoraria
+        +Booleano ativa
+    }
+
+    class Oferta {
+        +Inteiro anoLetivo
+        +Inteiro periodoLetivo
+        +Texto horario
+        +Booleano ativa
+    }
+
+    class Categoria {
+        +Texto nome
+        +Texto descricao
+        +Inteiro ordemExibicao
+        +Booleano ativa
+    }
+
+    class AvaliacaoAtitudinal {
+        +Data dataAvaliacao
+        +TipoObservacao tipoObservacao
+        +Texto observacao
+        +Booleano desfeita
+    }
+
+    class ParecerEstudante {
+        +Texto conteudo
+        +DataHora dataEnvio
+        +Booleano lidoPeloProfessor
+    }
+
+    class Autoavaliacao {
+        +Texto periodoReferencia
+        +Data dataAplicacao
+        +DataHora dataResposta
+        +Booleano concluida
+    }
+
+    class ItemAutoavaliacao {
+        +TipoObservacao nivelPercebido
+        +Texto reflexao
+    }
+
+    class DevolutivaIndividual {
+        +Texto pontoForte
+        +Texto proximoPasso
+        +Booleano compartilhadaComResponsaveis
+        +Booleano cienteResponsavel
+        +DataHora dataCienciaResponsavel
+        +DataHora dataEnvio
+    }
+
+    class SinalAlertaPrecoce {
+        +Texto regraAcionada
+        +Inteiro quantidadeRegistrosApoio
+        +Inteiro janelaSemanas
+        +Booleano ativo
+        +DataHora dataDeteccao
+        +DataHora dataEncerramento
+    }
+
+    class IntervencaoPedagogica {
+        +NivelIntervencaoMTSS nivel
+        +Texto descricaoAcao
+        +Texto encaminhamento
+        +StatusIntervencao status
+        +Data dataInicio
+        +Data dataConclusao
+    }
+
+    class RegistroAuditoria {
+        +Texto acaoRealizada
+        +Texto justificativaAcesso
+        +Texto perfilAcesso
+        +DataHora dataHora
+    }
+
+    class SerieTurma {
+        <<enumeration>>
+        A
+        B
+        C
+        D
+    }
+
+    class TipoObservacao {
+        <<enumeration>>
+        DESTAQUE
+        EM_DESENVOLVIMENTO
+        PRECISA_DE_APOIO
+    }
+
+    class StatusAluno {
+        <<enumeration>>
+        ATIVO
+        EM_ACOMPANHAMENTO
+        TRANSFERIDO
+        INATIVO
+    }
+
+    class NivelAlerta {
+        <<enumeration>>
+        NORMAL
+        ATENCAO
+        PRIORITARIO
+    }
+
+    class NivelIntervencaoMTSS {
+        <<enumeration>>
+        NIVEL_1_UNIVERSAL
+        NIVEL_2_DIRECIONADO
+        NIVEL_3_INTENSIVO
+    }
+
+    class StatusIntervencao {
+        <<enumeration>>
+        PLANEJADA
+        EM_ANDAMENTO
+        CONCLUIDA
+    }
+
+    Usuario <|-- Aluno
+    Usuario <|-- Professor
+    Usuario <|-- Coordenador
+    Usuario <|-- Responsavel
+
+    Turma "1" -- "1..*" Aluno : possui matriculados
+    Turma "1" -- "1..*" Oferta : possui
+    Disciplina "1" -- "1..*" Oferta : ofertada em
+    Professor "1" -- "1..*" Oferta : ministra
+
+    Turma "1" -- "0..*" AvaliacaoAtitudinal : vinculada a
+    Aluno "1" -- "0..*" AvaliacaoAtitudinal : avaliado em
+    Professor "1" -- "0..*" AvaliacaoAtitudinal : realiza
+    Categoria "1" -- "0..*" AvaliacaoAtitudinal : classifica
+
+    AvaliacaoAtitudinal "1" -- "0..1" ParecerEstudante : possui anexado
+    Aluno "1" -- "0..*" ParecerEstudante : envia
+
+    Responsavel "0..*" -- "1..*" Aluno : acompanha
+    Professor "1" -- "0..*" DevolutivaIndividual : elabora
+    Aluno "1" -- "0..*" DevolutivaIndividual : recebe
+    Responsavel "0..*" -- "0..*" DevolutivaIndividual : registra ciência
+
+    Professor "1" -- "0..*" Autoavaliacao : aplica
+    Aluno "1" -- "0..*" Autoavaliacao : responde
+    Autoavaliacao "1" *-- "1..*" ItemAutoavaliacao : composta por
+    Categoria "1" -- "0..*" ItemAutoavaliacao : avaliada em
+
+    Coordenador "1" -- "0..*" Categoria : configura
+    Aluno "1" -- "0..*" SinalAlertaPrecoce : apresenta
+    Categoria "1" -- "0..*" SinalAlertaPrecoce : origina
+
+    Aluno "1" -- "0..*" IntervencaoPedagogica : recebe apoio
+    Coordenador "1" -- "0..*" IntervencaoPedagogica : conduz
+
+    Aluno "1" -- "0..*" RegistroAuditoria : tem ficha auditada
+    Coordenador "1" -- "0..*" RegistroAuditoria : gera ao consultar

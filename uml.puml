@@ -1,0 +1,240 @@
+@startuml Ethos_Diagrama_de_Classes
+!theme plain
+skinparam backgroundColor #FFFFFF
+scale max 3400*2400
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 80
+skinparam padding 5
+hide empty methods
+hide empty fields
+
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #94A3B8
+    FontColor #0F172A
+    FontSize 13
+}
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    HeaderBackgroundColor #E2E8F0
+    FontColor #0F172A
+    BorderColor #1E293B
+    BorderThickness 1.5
+    ArrowColor #334155
+    ArrowFontColor #0F172A
+    ArrowFontSize 11
+}
+
+skinparam class<<enumeration>> {
+    BackgroundColor #F8FAFC
+    HeaderBackgroundColor #CBD5E1
+    FontColor #0F172A
+    BorderColor #475569
+}
+
+title **Ethos — Diagrama de Classes de Domínio (Avaliação Atitudinal Formativa)**\nModelo Conceitual Agnóstico de Tecnologia
+
+' ==================== HIERARQUIA DE USUÁRIOS ====================
+abstract class Usuario {
+    + nome : Texto
+    + email : Texto
+    + senha : Texto
+    + ativo : Booleano
+}
+
+class "Aluno (Student)" as Aluno {
+    + matricula : Texto
+    + turma : Texto
+    + status : StatusAluno
+    + nivelAlerta : NivelAlerta
+}
+
+class Professor {
+}
+
+class Coordenador {
+}
+
+class Responsavel {
+    + telefone : Texto
+    + parentesco : Texto
+}
+
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Coordenador
+Usuario <|-- Responsavel
+
+' ==================== NÚCLEO ACADÊMICO E AVALIAÇÃO ATITUDINAL ====================
+class Turma {
+    + nome : Texto
+    + serie : SerieTurma
+    + anoLetivo : Inteiro
+    + turno : Texto
+    + ativa : Booleano
+}
+
+class Disciplina {
+    + codigo : Texto
+    + nome : Texto
+    + cargaHoraria : Inteiro
+    + ativa : Booleano
+}
+
+class Oferta {
+    + anoLetivo : Inteiro
+    + periodoLetivo : Inteiro
+    + horario : Texto
+    + ativa : Booleano
+}
+
+class Categoria {
+    + nome : Texto
+    + descricao : Texto
+    + ordemExibicao : Inteiro
+    + ativa : Booleano
+}
+
+class AvaliacaoAtitudinal {
+    + dataAvaliacao : Data
+    + tipoObservacao : TipoObservacao
+    + observacao : Texto
+    + desfeita : Booleano
+}
+
+' ==================== CLASSES AO REDOR DO NÚCLEO ====================
+class ParecerEstudante {
+    + conteudo : Texto
+    + dataEnvio : DataHora
+    + lidoPeloProfessor : Booleano
+}
+
+class Autoavaliacao {
+    + periodoReferencia : Texto
+    + dataAplicacao : Data
+    + dataResposta : DataHora
+    + concluida : Booleano
+}
+
+class ItemAutoavaliacao {
+    + nivelPercebido : TipoObservacao
+    + reflexao : Texto
+}
+
+class DevolutivaIndividual {
+    + pontoForte : Texto
+    + proximoPasso : Texto
+    + compartilhadaComResponsaveis : Booleano
+    + cienteResponsavel : Booleano
+    + dataCienciaResponsavel : DataHora
+    + dataEnvio : DataHora
+}
+
+class SinalAlertaPrecoce {
+    + regraAcionada : Texto
+    + quantidadeRegistrosApoio : Inteiro
+    + janelaSemanas : Inteiro
+    + ativo : Booleano
+    + dataDeteccao : DataHora
+    + dataEncerramento : DataHora
+}
+
+class IntervencaoPedagogica {
+    + nivel : NivelIntervencaoMTSS
+    + descricaoAcao : Texto
+    + encaminhamento : Texto
+    + status : StatusIntervencao
+    + dataInicio : Data
+    + dataConclusao : Data
+}
+
+class RegistroAuditoria {
+    + acaoRealizada : Texto
+    + justificativaAcesso : Texto
+    + perfilAcesso : Texto
+    + dataHora : DataHora
+}
+
+' ==================== ENUMERAÇÕES DO DOMÍNIO ====================
+package "Enumerações do Domínio" {
+    enum SerieTurma <<enumeration>> {
+        A
+        B
+        C
+        D
+    }
+
+    enum TipoObservacao <<enumeration>> {
+        DESTAQUE
+        EM_DESENVOLVIMENTO
+        PRECISA_DE_APOIO
+    }
+
+    enum StatusAluno <<enumeration>> {
+        ATIVO
+        EM_ACOMPANHAMENTO
+        TRANSFERIDO
+        INATIVO
+    }
+
+    enum NivelAlerta <<enumeration>> {
+        NORMAL
+        ATENCAO
+        PRIORITARIO
+    }
+
+    enum NivelIntervencaoMTSS <<enumeration>> {
+        NIVEL_1_UNIVERSAL
+        NIVEL_2_DIRECIONADO
+        NIVEL_3_INTENSIVO
+    }
+
+    enum StatusIntervencao <<enumeration>> {
+        PLANEJADA
+        EM_ANDAMENTO
+        CONCLUIDA
+    }
+}
+
+' ==================== RELAÇÕES DO NÚCLEO (MULTIPLICIDADE NOS DOIS LADOS) ====================
+Turma "1" -down- "1..*" Aluno : possui matriculados >
+Turma "1" -left- "1..*" Oferta : possui >
+Disciplina "1" -down- "1..*" Oferta : ofertada em >
+Professor "1" -right- "1..*" Oferta : ministra >
+
+Turma "1" -down- "0..*" AvaliacaoAtitudinal : vinculada a >
+Aluno "1" -down- "0..*" AvaliacaoAtitudinal : avaliado em >
+Professor "1" -down- "0..*" AvaliacaoAtitudinal : realiza >
+Categoria "1" -up- "0..*" AvaliacaoAtitudinal : classifica >
+
+' ==================== RELAÇÕES AO REDOR DO NÚCLEO ====================
+AvaliacaoAtitudinal "1" -down- "0..1" ParecerEstudante : possui anexado >
+Aluno "1" -down- "0..*" ParecerEstudante : envia >
+
+Responsavel "0..*" -left- "1..*" Aluno : acompanha >
+Professor "1" -down- "0..*" DevolutivaIndividual : elabora >
+Aluno "1" -down- "0..*" DevolutivaIndividual : recebe >
+Responsavel "0..*" -down- "0..*" DevolutivaIndividual : registra ciência >
+
+Professor "1" -down- "0..*" Autoavaliacao : aplica >
+Aluno "1" -down- "0..*" Autoavaliacao : responde >
+Autoavaliacao "1" *-down- "1..*" ItemAutoavaliacao : composta por >
+Categoria "1" -left- "0..*" ItemAutoavaliacao : avaliada em >
+
+Coordenador "1" -down- "0..*" Categoria : configura >
+Aluno "1" -down- "0..*" SinalAlertaPrecoce : apresenta >
+Categoria "1" -right- "0..*" SinalAlertaPrecoce : origina >
+
+Aluno "1" -down- "0..*" IntervencaoPedagogica : recebe apoio >
+Coordenador "1" -down- "0..*" IntervencaoPedagogica : conduz >
+
+Aluno "1" -down- "0..*" RegistroAuditoria : tem ficha auditada >
+Coordenador "1" -down- "0..*" RegistroAuditoria : gera ao consultar >
+
+@enduml
