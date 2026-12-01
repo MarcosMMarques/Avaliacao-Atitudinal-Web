@@ -98,8 +98,10 @@ Acesse a interface no navegador:
     │       └── student-card.tsx       # Artefato 6: Componente puro e acessível StudentCard com marcação semântica (dl, dt, dd)
     └── app/
         ├── layout.tsx                 # Root layout com fontes, meta tags e suporte a temas CSS modernos
+        ├── icon.jpg                   # Ícone da aplicação detectado automaticamente pelo Next.js
         ├── page.tsx                   # Redireciona a página inicial para /students
         └── students/
+            ├── layout.tsx             # Cabeçalho compartilhado com a logo do Ethos
             ├── page.tsx               # Artefato 7: Listagem de estudantes com gestão dos estados de UX
             └── [studentId]/
                 ├── page.tsx           # Detalhes do estudante

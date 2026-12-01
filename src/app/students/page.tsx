@@ -55,18 +55,6 @@ export default function StudentsPage(): React.ReactElement {
       }}
     >
       <header style={{ marginBottom: "28px" }}>
-        <p
-          style={{
-            margin: 0,
-            fontSize: "12px",
-            fontWeight: 700,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "#475569",
-          }}
-        >
-          Ethos · Avaliação Atitudinal Formativa
-        </p>
         <h1
           style={{
             margin: "6px 0 8px 0",
