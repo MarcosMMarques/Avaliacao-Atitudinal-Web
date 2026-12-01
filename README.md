@@ -41,14 +41,15 @@ O **Ethos** é uma plataforma web para acompanhamento e registro da **avaliaçã
 ### Passo a Passo
 
 ```bash
-# 1. Navegue até a pasta do projeto
-cd /home/marcos/Desktop/Facul/aulas-if/Web/marco1
+# 1. Clone o repositório e entre na pasta do projeto
+git clone https://github.com/MarcosMMarques/Avaliacao-Atitudinal-Web.git
+cd Avaliacao-Atitudinal-Web
 
 # 2. Instale as dependências
 npm install
 
-# 3. Valide a tipagem estática (TypeScript strict mode sem erros)
-npx tsc --noEmit
+# 3. Valide a tipagem TypeScript
+npm run typecheck
 
 # 4. Inicie o servidor de desenvolvimento
 npm run dev
@@ -66,6 +67,7 @@ Acesse a interface no navegador:
 ```text
 .
 ├── Avaliação Atitudinal_ Modelo de Domínio e Interface Mock.pdf # Especificação oficial dos requisitos e critérios de aceite do marco
+├── Avaliação Atitudinal_ Componentes, Banco e Visualização.pdf # Documento do marco sobre componentes, banco de dados e visualização
 ├── README.md                          # Este documento: visão de domínio, instruções, justificativas de modelagem e limitações
 ├── package.json                       # Configuração de dependências (Next.js 14, React 18, TypeScript) e scripts operacionais
 ├── package-lock.json                  # Travamento exato das versões de pacotes e subdependências instaladas
