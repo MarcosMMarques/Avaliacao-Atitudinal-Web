@@ -82,12 +82,20 @@ export function StudentCard({
       <header
         style={{
           display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
+          alignItems: "center",
+          flexWrap: "wrap",
           gap: "12px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "12px",
+            flex: "1 1 220px",
+            minWidth: 0,
+          }}
+        >
           <span
             role="img"
             aria-label={`Iniciais de ${student.name}`}
@@ -111,13 +119,14 @@ export function StudentCard({
               .map((part) => part.charAt(0).toUpperCase())
               .join("")}
           </span>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <h2
               style={{
                 margin: 0,
                 fontSize: "16px",
                 fontWeight: 600,
                 color: "#0F172A",
+                overflowWrap: "anywhere",
               }}
             >
               {student.name}
@@ -127,6 +136,7 @@ export function StudentCard({
                 margin: "2px 0 0 0",
                 fontSize: "13px",
                 color: "#64748B",
+              overflowWrap: "anywhere",
               }}
             >
               {student.email}
@@ -146,6 +156,8 @@ export function StudentCard({
             fontSize: "12px",
             fontWeight: 600,
             whiteSpace: "nowrap",
+            flexShrink: 0,
+            marginLeft: "auto",
           }}
         >
           {statusLabel}

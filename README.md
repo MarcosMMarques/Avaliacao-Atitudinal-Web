@@ -57,8 +57,9 @@ npm run dev
 
 Acesse a interface no navegador:
 
-- **Página do Laboratório de Estudantes:** [http://localhost:3000/lab/students](http://localhost:3000/lab/students)
-- **Página Inicial:** [http://localhost:3000](http://localhost:3000)
+- **Lista de estudantes:** [http://localhost:3000/students](http://localhost:3000/students)
+- **Página Inicial:** [http://localhost:3000](http://localhost:3000) (redireciona para a lista)
+- **Detalhes de um estudante:** [http://localhost:3000/students/1](http://localhost:3000/students/1)
 
 ---
 
@@ -97,10 +98,12 @@ Acesse a interface no navegador:
     │       └── student-card.tsx       # Artefato 6: Componente puro e acessível StudentCard com marcação semântica (dl, dt, dd)
     └── app/
         ├── layout.tsx                 # Root layout com fontes, meta tags e suporte a temas CSS modernos
-        ├── page.tsx                   # Página inicial com cards de navegação para o laboratório e documentação do projeto
-        └── lab/
-            └── students/
-                └── page.tsx           # Artefato 7: Página StudentsPage com gestão explícita dos 4 estados de UX e cleanup de efeito
+        ├── page.tsx                   # Redireciona a página inicial para /students
+        └── students/
+            ├── page.tsx               # Artefato 7: Listagem de estudantes com gestão dos estados de UX
+            └── [studentId]/
+                ├── page.tsx           # Detalhes do estudante
+                └── not-found.tsx      # Estado para identificador de estudante inexistente
 ```
 
 ---
@@ -182,7 +185,7 @@ O DER e o arquivo `der.sql` formalizam a estrutura relacional no PostgreSQL.
 
 ---
 
-### Artefato 7 — Página `StudentsPage` (`src/app/lab/students/page.tsx`)
+### Artefato 7 — Página `StudentsPage` (`src/app/students/page.tsx`)
 
 - **Quatro Estados de UX Claros e Acessíveis:**
   1. **Carregamento:** Indicador visual animado com `role="status"` e `aria-live="polite"`.

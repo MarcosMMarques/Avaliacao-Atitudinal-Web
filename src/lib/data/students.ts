@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Artefato 4 — Camada Mock com Dados de Estudantes (src/lib/data/students.ts)
  *
  * Regras atendidas:
@@ -6,7 +6,7 @@
  * - Coerência absoluta com Student de src/types/domain.ts.
  * - 15 estudantes fictícios distribuídos entre turmas (Séries A, B, C e D).
  * - Pelo menos um estudante em cada status ('active', 'in_monitoring', 'transferred', 'inactive').
- * - Todos os IDs são UUIDs v4 válidos.
+ * - Os IDs dos estudantes seguem uma sequência numérica armazenada como string.
  * - Todas as datas estão em formato ISO 8601 UTC com sufixo Z.
  * - Array exportado como readonly para impedir mutações diretas.
  */
@@ -15,7 +15,7 @@ import type { Student } from "../../types/domain";
 
 export const MOCK_STUDENTS: readonly Student[] = [
   {
-    id: "1b4e28ba-2fa1-41d2-883f-09a761bde301",
+    id: "1",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000001",
     classGroupId: "c1000000-0000-4000-8000-000000000001",
     name: "Ana Clara Souza",
@@ -30,7 +30,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-31T14:20:00.000Z",
   },
   {
-    id: "2c5f39cb-30b2-42e3-9940-1ab872cef402",
+    id: "2",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000002",
     classGroupId: "c1000000-0000-4000-8000-000000000001",
     name: "Bruno Martins Oliveira",
@@ -45,7 +45,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-30T16:10:00.000Z",
   },
   {
-    id: "3d604adc-41c3-43f4-aa51-2bc983df0503",
+    id: "3",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000003",
     classGroupId: "c1000000-0000-4000-8000-000000000001",
     name: "Carla Pereira Mendes",
@@ -60,7 +60,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-31T11:45:00.000Z",
   },
   {
-    id: "4e715bed-52d4-4405-bb62-3cd094e01604",
+    id: "4",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000004",
     classGroupId: "c1000000-0000-4000-8000-000000000001",
     name: "Davi Ribeiro Costa",
@@ -75,7 +75,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-29T09:30:00.000Z",
   },
   {
-    id: "5f826cfe-63e5-4516-8c73-4de1a5f12705",
+    id: "5",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000005",
     classGroupId: "c1000000-0000-4000-8000-000000000002",
     name: "Elisa Teixeira Nunes",
@@ -90,7 +90,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-28T13:00:00.000Z",
   },
   {
-    id: "60937d0f-74f6-4627-9d84-5ef2b6023806",
+    id: "6",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000006",
     classGroupId: "c1000000-0000-4000-8000-000000000002",
     name: "Felipe Almeida Cardoso",
@@ -105,7 +105,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-31T15:50:00.000Z",
   },
   {
-    id: "71a48e10-8507-4738-ae95-6f03c7134907",
+    id: "7",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000007",
     classGroupId: "c1000000-0000-4000-8000-000000000002",
     name: "Gabriela Lima Fernandes",
@@ -120,7 +120,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-25T10:15:00.000Z",
   },
   {
-    id: "82b59f21-9618-4849-bf06-7014d8245a08",
+    id: "8",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000008",
     classGroupId: "c1000000-0000-4000-8000-000000000002",
     name: "Henrique Barros Gomes",
@@ -135,7 +135,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-08-19T17:00:00.000Z",
   },
   {
-    id: "93c6a032-a729-495a-8017-8125e9356b09",
+    id: "9",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000009",
     classGroupId: "c1000000-0000-4000-8000-000000000003",
     name: "Isabela Rocha Moreira",
@@ -150,7 +150,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-27T11:20:00.000Z",
   },
   {
-    id: "a4d7b143-b83a-4a6b-9128-9236fa467c10",
+    id: "10",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000010",
     classGroupId: "c1000000-0000-4000-8000-000000000003",
     name: "João Pedro Carvalho",
@@ -165,7 +165,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-31T16:40:00.000Z",
   },
   {
-    id: "b5e8c254-c94b-4b7c-a239-a3470b578d11",
+    id: "11",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000011",
     classGroupId: "c1000000-0000-4000-8000-000000000003",
     name: "Larissa Dias Santana",
@@ -180,7 +180,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-09-10T12:00:00.000Z",
   },
   {
-    id: "c6f9d365-da5c-4c8d-b34a-b4581c689e12",
+    id: "12",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000012",
     classGroupId: "c1000000-0000-4000-8000-000000000004",
     name: "Mateus Gonçalves Araújo",
@@ -195,7 +195,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-30T10:05:00.000Z",
   },
   {
-    id: "d70ae476-eb6d-4d9e-845b-c5692d79af13",
+    id: "13",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000013",
     classGroupId: "c1000000-0000-4000-8000-000000000004",
     name: "Natália Ferreira Pinto",
@@ -210,7 +210,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-10-31T08:55:00.000Z",
   },
   {
-    id: "e81bf587-fc7e-4eaf-956c-d67a3e8ab014",
+    id: "14",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000014",
     classGroupId: "c1000000-0000-4000-8000-000000000004",
     name: "Pedro Souza Cavalcanti",
@@ -225,7 +225,7 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-07-22T14:30:00.000Z",
   },
   {
-    id: "f92c0698-0d8f-4fb0-a67d-e78b4f9bc115",
+    id: "15",
     userId: "0a1c9b10-11e1-4c01-9a10-100000000015",
     classGroupId: "c1000000-0000-4000-8000-000000000004",
     name: "Rafael Monteiro Duarte",
@@ -240,3 +240,4 @@ export const MOCK_STUDENTS: readonly Student[] = [
     updatedAt: "2026-09-01T10:00:00.000Z",
   },
 ];
+

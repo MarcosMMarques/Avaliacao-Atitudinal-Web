@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { StudentCard } from "../../../components/students/student-card";
-import { listStudents } from "../../../lib/data";
-import type { Student } from "../../../types/domain";
+import Link from "next/link";
+import { StudentCard } from "../../components/students/student-card";
+import { listStudents } from "../../lib/data";
+import type { Student } from "../../types/domain";
 
 export default function StudentsPage(): React.ReactElement {
   const [students, setStudents] = useState<Student[]>([]);
@@ -134,13 +135,19 @@ export default function StudentsPage(): React.ReactElement {
               margin: 0,
               padding: 0,
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
               gap: "16px",
             }}
           >
             {students.map((student) => (
-              <li key={student.id}>
-                <StudentCard student={student} />
+              <li key={student.id} style={{ minWidth: 0 }}>
+                <Link
+                  href={`/students/${student.id}`}
+                  aria-label={`Ver detalhes de ${student.name}`}
+                  style={{ display: "block", color: "inherit", textDecoration: "none" }}
+                >
+                  <StudentCard student={student} />
+                </Link>
               </li>
             ))}
           </ul>

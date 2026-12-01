@@ -1,6 +1,5 @@
-import React from "react";
-import StudentsPage from "./lab/students/page";
+import { redirect } from "next/navigation";
 
-export default function HomePage(): React.ReactElement {
-  return <StudentsPage />;
+export default function HomePage(): never {
+  redirect("/students");
 }
