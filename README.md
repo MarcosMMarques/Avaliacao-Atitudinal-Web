@@ -59,7 +59,7 @@ Acesse a interface no navegador:
 
 - **Lista de estudantes:** [http://localhost:3000/students](http://localhost:3000/students)
 - **Página Inicial:** [http://localhost:3000](http://localhost:3000) (redireciona para a lista)
-- **Detalhes de um estudante:** [http://localhost:3000/students/1](http://localhost:3000/students/1)
+- **Detalhes de um estudante:** [http://localhost:3000/students/1b4e28ba-2fa1-41d2-883f-09a761bde301](http://localhost:3000/students/1b4e28ba-2fa1-41d2-883f-09a761bde301)
 
 ---
 
