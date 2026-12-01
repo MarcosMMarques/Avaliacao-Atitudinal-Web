@@ -67,21 +67,23 @@ Acesse a interface no navegador:
 
 ```text
 .
-├── Avaliação Atitudinal_ Modelo de Domínio e Interface Mock.pdf # Especificação oficial dos requisitos e critérios de aceite do marco
-├── Avaliação Atitudinal_ Componentes, Banco e Visualização.pdf # Documento do marco sobre componentes, banco de dados e visualização
+├── docs/
+│   ├── requirements/
+│   │   ├── Avaliação Atitudinal_ Modelo de Domínio e Interface Mock.pdf # Especificação de requisitos e critérios de aceite
+│   │   └── Avaliação Atitudinal_ Componentes, Banco e Visualização.pdf # Componentes, banco de dados e visualização
+│   ├── diagrams/
+│   │   ├── uml.puml                     # Fonte PlantUML do diagrama de classes
+│   │   ├── uml.mmd                      # Fonte Mermaid do diagrama de classes
+│   │   ├── uml.svg                       # Exportação vetorial do diagrama de classes
+│   │   ├── der.puml                      # Fonte PlantUML do diagrama entidade-relacionamento
+│   │   └── der.svg                       # Exportação vetorial do DER
+│   └── database/
+│       └── der.sql                       # Script DDL PostgreSQL
 ├── README.md                          # Este documento: visão de domínio, instruções, justificativas de modelagem e limitações
 ├── package.json                       # Configuração de dependências (Next.js 14, React 18, TypeScript) e scripts operacionais
 ├── package-lock.json                  # Travamento exato das versões de pacotes e subdependências instaladas
 ├── tsconfig.json                      # Configuração estrita do TypeScript (strict, noImplicitAny, isolatedModules, alias @/*)
 ├── tsconfig.tsbuildinfo               # Cache incremental de build do compilador TypeScript
-├── uml.puml                           # Código-fonte PlantUML do Diagrama de Classes de Domínio
-├── uml.mmd                            # Código-fonte Mermaid do Diagrama de Classes para visualização direta em markdown
-├── uml.svg                            # Diagrama de Classes vetorial em alta resolução
-├── uml.png                            # Artefato 1: Diagrama de Classes exportado em PNG (alta legibilidade)
-├── der.puml                           # Código-fonte PlantUML do Diagrama Entidade-Relacionamento
-├── der.svg                            # Diagrama Entidade-Relacionamento vetorial em alta resolução
-├── der.png                            # Artefato 2: Diagrama Entidade-Relacionamento exportado em PNG
-├── der.sql                            # Script DDL PostgreSQL com todas as tabelas, tipos ENUM, chaves, índices e checks
 ├── public/
 │   ├── uml.png                        # Cópia estática do Diagrama de Classes para consumo e renderização web
 │   ├── uml.svg                        # Versão SVG estática do Diagrama de Classes
@@ -112,7 +114,7 @@ Acesse a interface no navegador:
 
 ## 5. Justificativas das Decisões de Modelagem por Artefato
 
-### Artefato 1 — Diagrama de Classes (`public/uml.png`)
+### Artefato 1 — Diagrama de Classes (`public/uml.png`; fontes em `docs/diagrams/`)
 
 O diagrama de classes modela a semântica do domínio puro de forma agnóstica a bancos de dados ou frameworks.
 
@@ -134,7 +136,7 @@ O diagrama de classes modela a semântica do domínio puro de forma agnóstica a
 
 ### Artefato 2 — Diagrama Entidade-Relacionamento (`public/der.png`)
 
-O DER e o arquivo `der.sql` formalizam a estrutura relacional no PostgreSQL.
+O DER e o arquivo `docs/database/der.sql` formalizam a estrutura relacional no PostgreSQL.
 
 - **Chaves Primárias UUID v4 (`gen_random_uuid()`):** Garante identificadores universais não sequenciais, prevenindo ataques de enumeração em URLs públicas e facilitando futuras sincronizações distribuídas.
 - **Auditoria Temporal (`created_at`, `updated_at`):** Todas as tabelas contêm registro de data/hora com fuso horário (`TIMESTAMPTZ`), garantindo rastreabilidade histórica.
