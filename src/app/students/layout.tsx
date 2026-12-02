@@ -19,9 +19,9 @@ export default function StudentsLayout({
         <div
           style={{
             maxWidth: "1120px",
-            minHeight: "76px",
+            minHeight: "64px",
             margin: "0 auto",
-            padding: "12px 20px",
+            padding: "10px 20px",
             display: "flex",
             alignItems: "center",
             gap: "14px",
@@ -35,16 +35,16 @@ export default function StudentsLayout({
             <Image
               src={projectLogo}
               alt="Logo do Ethos"
-              width={48}
-              height={48}
+              width={40}
+              height={40}
               priority
               style={{ borderRadius: "10px", objectFit: "cover" }}
             />
             <span>
-              <strong style={{ display: "block", fontSize: "18px", letterSpacing: "0.04em" }}>
-                ETHOS
+              <strong style={{ display: "block", fontSize: "18px", fontWeight: 700 }}>
+                Ethos
               </strong>
-              <span style={{ display: "block", color: "#64748B", fontSize: "13px" }}>
+              <span style={{ display: "block", color: "#64748B", fontSize: "14px" }}>
                 Avaliação Atitudinal
               </span>
             </span>

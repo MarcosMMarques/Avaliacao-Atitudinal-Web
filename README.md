@@ -97,7 +97,7 @@ Acesse a interface no navegador:
     │       └── index.ts               # Artefato 5: Funções assíncronas listStudents e getStudent com latência simulada (500-1000ms)
     ├── components/
     │   └── students/
-    │       └── student-card.tsx       # Artefato 6: Componente puro e acessível StudentCard com marcação semântica (dl, dt, dd)
+    │       └── student-row.tsx        # Artefato 6: Linha acessível da tabela de estudantes
     └── app/
         ├── layout.tsx                 # Root layout com fontes, meta tags e suporte a temas CSS modernos
         ├── icon.jpg                   # Ícone da aplicação detectado automaticamente pelo Next.js
@@ -178,14 +178,11 @@ O DER e o arquivo `docs/database/der.sql` formalizam a estrutura relacional no P
 
 ---
 
-### Artefato 6 — Componente de Apresentação `StudentCard` (`src/components/students/student-card.tsx`)
+### Artefato 6 — Linha da tabela de estudantes (`src/components/students/student-row.tsx`)
 
-- **Componente Puro de Apresentação:** O `StudentCard` não realiza requisições de rede nem mantém estado local; ele apenas renderiza as propriedades recebidas via `StudentCardProps`.
-- **Acessibilidade e Semântica:** Estruturado inteiramente em HTML5 semântico:
-  - Container raiz `<article>` com `aria-label` dinâmico descrevendo nome e turma do estudante;
-  - Seção de dados descritivos estruturada com lista de definição (`<dl>`, `<dt>`, `<dd>`);
-  - Selos visuais com contrastes acessíveis e badges com `role="status"`.
-- **Props Opcionais:** Os parâmetros `lastAssessmentSummary` e `onSelect` foram definidos como opcionais (`?`), viabilizando a reutilização do cartão tanto em listagens simples quanto em dashboards interativos.
+- **Componente de apresentação:** `StudentRow` recebe os dados do estudante por props e não realiza consultas nem mantém estado.
+- **Tabela acessível:** A linha usa `<tr>`, cabeçalhos de linha e uma indicação textual do status; nome, matrícula e status ficam alinhados com os cabeçalhos da tabela.
+- **Navegação:** O nome do estudante leva à respectiva página de detalhes.
 
 ---
 
@@ -195,7 +192,7 @@ O DER e o arquivo `docs/database/der.sql` formalizam a estrutura relacional no P
   1. **Carregamento:** Indicador visual animado com `role="status"` e `aria-live="polite"`.
   2. **Erro:** Painel de erro descritivo com `role="alert"`, `aria-live="assertive"` e botão para nova tentativa sem recarregar a página.
   3. **Vazio:** Estado amigável para quando o retorno da consulta não tiver registros.
-  4. **Sucesso:** Grid responsivo renderizando os cartões `<StudentCard />` dentro de uma lista semântica (`<ul>` e `<li>`).
+  4. **Sucesso:** Tabela responsiva com nome, matrícula e status, usando `<table>`, `<thead>`, `<tbody>` e linhas `<StudentRow />`.
 - **Prevenção de Race Conditions:** O `useEffect` gerencia o ciclo de vida da requisição utilizando a flag booleana `cancelled`, descartando atualizações de estado caso o componente seja desmontado antes do término da Promise.
 
 ---
@@ -208,7 +205,7 @@ O DER e o arquivo `docs/database/der.sql` formalizam a estrutura relacional no P
 - Definição estrita dos contratos TypeScript do domínio e tipos utilitários;
 - Base de dados simulada com 15 estudantes em conformidade com a LGPD;
 - Módulo de serviço assíncrono com injeção de latência aleatória;
-- Componente de apresentação acessível (`StudentCard`) e página de listagem (`StudentsPage`) contemplando os quatro estados fundamentais de experiência do usuário.
+- Componente de linha acessível (`StudentRow`) e página de listagem (`StudentsPage`) contemplando os quatro estados fundamentais de experiência do usuário.
 
 ### O que fica para os marcos seguintes
 

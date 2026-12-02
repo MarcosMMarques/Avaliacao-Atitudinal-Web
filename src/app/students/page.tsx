@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { StudentCard } from "../../components/students/student-card";
+import { StudentRow } from "../../components/students/student-row";
 import { listStudents } from "../../lib/data";
 import type { Student } from "../../types/domain";
 
@@ -54,10 +53,16 @@ export default function StudentsPage(): React.ReactElement {
         color: "#0F172A",
       }}
     >
-      <header style={{ marginBottom: "28px" }}>
+      <header
+        style={{
+          marginBottom: "28px",
+          borderLeft: "4px solid #DC9750",
+          paddingLeft: "16px",
+        }}
+      >
         <h1
           style={{
-            margin: "6px 0 8px 0",
+            margin: "0 0 8px 0",
             fontSize: "28px",
             fontWeight: 700,
             color: "#0F172A",
@@ -65,10 +70,6 @@ export default function StudentsPage(): React.ReactElement {
         >
           Estudantes Matriculados
         </h1>
-        <p style={{ margin: 0, fontSize: "15px", color: "#475569" }}>
-          Acompanhamento formativo por dimensões atitudinais, séries A a D e
-          sinais de alerta precoce.
-        </p>
       </header>
 
       {isLoading ? (
@@ -116,29 +117,55 @@ export default function StudentsPage(): React.ReactElement {
           Nenhum estudante cadastrado no momento.
         </section>
       ) : (
-        <section aria-label="Lista de cartões de estudantes">
-          <ul
+        <section aria-label="Lista de estudantes">
+          <div
             style={{
-              listStyle: "none",
-              margin: 0,
-              padding: 0,
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
-              gap: "16px",
+              overflowX: "auto",
+              backgroundColor: "#FFFFFF",
+              border: "1px solid #E2E8F0",
+              borderTop: "3px solid #DC9750",
+              borderRadius: "12px",
+              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
             }}
           >
-            {students.map((student) => (
-              <li key={student.id} style={{ minWidth: 0 }}>
-                <Link
-                  href={`/students/${student.id}`}
-                  aria-label={`Ver detalhes de ${student.name}`}
-                  style={{ display: "block", color: "inherit", textDecoration: "none" }}
-                >
-                  <StudentCard student={student} />
-                </Link>
-              </li>
-            ))}
-          </ul>
+            <table
+              aria-label="Estudantes matriculados"
+              style={{
+                width: "100%",
+                minWidth: "560px",
+                borderCollapse: "collapse",
+                textAlign: "left",
+              }}
+            >
+              <thead style={{ backgroundColor: "#FFF8F1" }}>
+                <tr>
+                  <th
+                    scope="col"
+                    style={{ padding: "13px 20px", color: "#8A5524", fontSize: "13px" }}
+                  >
+                    Nome
+                  </th>
+                  <th
+                    scope="col"
+                    style={{ padding: "13px 20px", color: "#8A5524", fontSize: "13px" }}
+                  >
+                    Matrícula
+                  </th>
+                  <th
+                    scope="col"
+                    style={{ padding: "13px 20px", color: "#8A5524", fontSize: "13px" }}
+                  >
+                    Status
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {students.map((student) => (
+                  <StudentRow key={student.id} student={student} />
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
     </main>
