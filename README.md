@@ -102,6 +102,7 @@ Acesse a interface no navegador:
         ├── layout.tsx                 # Root layout com fontes, meta tags e suporte a temas CSS modernos
         ├── icon.jpg                   # Ícone da aplicação detectado automaticamente pelo Next.js
         ├── page.tsx                   # Redireciona a página inicial para /students
+        ├── not-found.tsx              # Página 404 global personalizada
         └── students/
             ├── layout.tsx             # Cabeçalho compartilhado com a logo do Ethos
             ├── loading.tsx             # Estado de carregamento da área de estudantes

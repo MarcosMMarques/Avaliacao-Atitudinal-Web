@@ -1,7 +1,7 @@
 import React from "react";
 
 export const metadata = {
-  title: "Ethos — Avaliação Atitudinal",
+  title: "Ethos - Avaliação Atitudinal",
   description:
     "Sistema de acompanhamento e avaliação atitudinal formativa (Modelo de Domínio e Interface Mock)",
 };
