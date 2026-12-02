@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStudent } from "../../../lib/data";
 
@@ -16,7 +15,6 @@ export default async function StudentDetailsPage({
 
   return (
     <main style={{ maxWidth: "760px", margin: "0 auto", padding: "32px 20px", fontFamily: "system-ui, -apple-system, sans-serif", color: "#0F172A" }}>
-      <Link href="/students" style={{ color: "#1D4ED8" }}>← Voltar para estudantes</Link>
       <article style={{ marginTop: "20px", padding: "24px", background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", boxShadow: "0 1px 3px rgba(15, 23, 42, 0.06)" }}>
         <h1 style={{ margin: "0 0 6px", fontSize: "26px" }}>{student.name}</h1>
         <p style={{ margin: "0 0 24px", color: "#64748B" }}>{student.email}</p>
