@@ -104,8 +104,11 @@ Acesse a interface no navegador:
         ├── page.tsx                   # Redireciona a página inicial para /students
         └── students/
             ├── layout.tsx             # Cabeçalho compartilhado com a logo do Ethos
+            ├── loading.tsx             # Estado de carregamento da área de estudantes
+            ├── error.tsx               # Limite de erro com opção para tentar novamente
             ├── page.tsx               # Artefato 7: Listagem de estudantes com gestão dos estados de UX
             └── [studentId]/
+                ├── layout.tsx         # Layout dos detalhes com link para voltar à lista
                 ├── page.tsx           # Detalhes do estudante
                 └── not-found.tsx      # Estado para identificador de estudante inexistente
 ```
