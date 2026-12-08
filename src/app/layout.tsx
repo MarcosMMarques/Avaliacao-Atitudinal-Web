@@ -1,4 +1,5 @@
 import React from "react";
+import "./globals.css";
 
 export const metadata = {
   title: "Ethos - Avaliação Atitudinal",
@@ -13,9 +14,7 @@ export default function RootLayout({
 }): React.ReactElement {
   return (
     <html lang="pt-BR">
-      <body style={{ margin: 0, backgroundColor: "#FAFAF9", color: "#0F172A" }}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

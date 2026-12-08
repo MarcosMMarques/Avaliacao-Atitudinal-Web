@@ -80,8 +80,9 @@ Acesse a interface no navegador:
 │   └── database/
 │       └── der.sql                       # Script DDL PostgreSQL
 ├── README.md                          # Este documento: visão de domínio, instruções, justificativas de modelagem e limitações
-├── package.json                       # Configuração de dependências (Next.js 14, React 18, TypeScript) e scripts operacionais
+├── package.json                       # Configuração de dependências (Next.js 15, React 19, Tailwind CSS 4, TypeScript) e scripts operacionais
 ├── package-lock.json                  # Travamento exato das versões de pacotes e subdependências instaladas
+├── postcss.config.mjs                 # Integração do Tailwind CSS 4 ao PostCSS
 ├── tsconfig.json                      # Configuração estrita do TypeScript (strict, noImplicitAny, isolatedModules, alias @/*)
 ├── tsconfig.tsbuildinfo               # Cache incremental de build do compilador TypeScript
 ├── public/
@@ -92,14 +93,17 @@ Acesse a interface no navegador:
     ├── types/
     │   └── domain.ts                  # Artefato 3: Tipos TypeScript do domínio, uniões de literais, type guards e ActionResult<T>
     ├── lib/
-    │   └── data/
-    │       ├── students.ts            # Artefato 4: Array readonly MOCK_STUDENTS com 15 estudantes fictícios e aderentes à LGPD
-    │       └── index.ts               # Artefato 5: Funções assíncronas listStudents e getStudent com latência simulada (500-1000ms)
+    │   ├── data/
+    │   │   ├── students.ts            # Artefato 4: Array readonly MOCK_STUDENTS com 15 estudantes fictícios e aderentes à LGPD
+    │   │   └── index.ts               # Artefato 5: Funções assíncronas listStudents e getStudent com latência simulada (500-1000ms)
+    │   └── utils/
+    │       └── cn.ts                  # Combina classes e remove conflitos de utilitários Tailwind
     ├── components/
     │   └── students/
     │       └── student-row.tsx        # Artefato 6: Linha acessível da tabela de estudantes
     └── app/
-        ├── layout.tsx                 # Root layout com fontes, meta tags e suporte a temas CSS modernos
+        ├── layout.tsx                 # Root layout com fontes, metadados e CSS global
+        ├── globals.css                # Tailwind CSS 4 e tokens de design do Ethos
         ├── icon.jpg                   # Ícone da aplicação detectado automaticamente pelo Next.js
         ├── page.tsx                   # Redireciona a página inicial para /students
         ├── not-found.tsx              # Página 404 global personalizada

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ethos-orange: #DC9750;
+  --color-ethos-orange-strong: #8A5524;
+  --color-ethos-orange-soft: #FFF8F1;
+  --color-ethos-page: #FAFAF9;
+  --color-ethos-surface: #FFFFFF;
+  --color-ethos-surface-muted: #F8FAFC;
+  --color-ethos-ink: #0F172A;
+  --color-ethos-text: #334155;
+  --color-ethos-muted: #64748B;
+  --color-ethos-line: #E2E8F0;
+  --color-ethos-success-bg: #ECFDF5;
+  --color-ethos-success-text: #065F46;
+  --color-ethos-success-line: #A7F3D0;
+  --color-ethos-monitor-bg: #FFF4E8;
+  --color-ethos-monitor-text: #8A4B12;
+  --color-ethos-monitor-line: #F2C18D;
+  --color-ethos-info-bg: #EFF6FF;
+  --color-ethos-info-text: #1E40AF;
+  --color-ethos-info-line: #BFDBFE;
+  --color-ethos-neutral-bg: #F1F5F9;
+  --color-ethos-neutral-text: #475569;
+  --color-ethos-neutral-line: #CBD5E1;
+
+  --font-ethos: Arial, Helvetica, sans-serif;
+
+  --text-ethos-3xs: 0.6rem;
+  --text-ethos-2xs: 0.7rem;
+  --text-ethos-xs: 0.8rem;
+  --text-ethos-sm: 0.875rem;
+  --text-ethos-base: 1rem;
+  --text-ethos-lg: 1.125rem;
+  --text-ethos-title: 1.75rem;
+
+  --spacing-ethos-1: 0.25rem;
+  --spacing-ethos-2: 0.5rem;
+  --spacing-ethos-3: 0.75rem;
+  --spacing-ethos-4: 1rem;
+  --spacing-ethos-5: 1.25rem;
+  --spacing-ethos-6: 1.5rem;
+  --spacing-ethos-8: 2rem;
+  --spacing-ethos-10: 2.5rem;
+  --spacing-ethos-12: 3rem;
+
+  --radius-ethos-sm: 0.5rem;
+  --radius-ethos-md: 0.75rem;
+  --radius-ethos-lg: 0.875rem;
+  --radius-ethos-pill: 9999px;
+}
+
+html {
+  min-height: 100%;
+  background: var(--color-ethos-page);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-ethos-page);
+  color: var(--color-ethos-ink);
+  font-family: var(--font-ethos);
+}
