@@ -205,19 +205,32 @@ O DER e o arquivo `docs/database/der.sql` formalizam a estrutura relacional no P
 
 ---
 
-## 6. Observações e Limitações Conhecidas
+## 6. Decisões de Design da Interface
 
-### O que o Marco 1 cobre
+As decisões visuais são centralizadas em `src/app/globals.css`, nos tokens Tailwind do namespace `@theme inline`. Os componentes usam esses tokens para manter cores, tipografia, espaçamento e formas consistentes.
 
-- Especificação formal e visual dos modelos conceitual (UML) e físico-relacional (DER / SQL DDL);
-- Definição estrita dos contratos TypeScript do domínio e tipos utilitários;
-- Base de dados simulada com 15 estudantes em conformidade com a LGPD;
-- Módulo de serviço assíncrono com injeção de latência aleatória;
-- Componente de linha acessível (`StudentRow`) e página de listagem (`StudentsPage`) contemplando os quatro estados fundamentais de experiência do usuário.
+### Paleta e contraste
 
-### O que fica para os marcos seguintes
+- **Laranja Ethos (`#DC9750`):** cor de identidade para detalhes, bordas e ações principais.
+- **Laranja escuro (`#8A5524`):** usado em texto de destaque, foco e estado hover das ações.
+- **Laranja suave (`#FFF8F1`):** fundo de cabeçalhos e áreas de destaque discretas.
+- **Fundo e superfícies:** branco gelo (`#FAFAF9`) para a página e branco (`#FFFFFF`) para cabeçalhos, tabelas e painéis.
+- **Texto:** azul-marinho (`#0F172A`) para conteúdo principal e cinza (`#64748B`) para informações secundárias.
+- **Status:** verde para ativo, laranja para monitoramento, azul para transferido e cinza para inativo. Cada status também aparece por escrito, para que a cor não seja o único indicador.
+- **Contraste das ações:** texto escuro (`#0F172A`) sobre o laranja Ethos (`#DC9750`) tem contraste de aproximadamente **7,30:1**. No hover, o fundo passa ao laranja escuro e o texto branco tem contraste de aproximadamente **6,17:1**.
 
-- **Persistência Real no Banco de Dados:** Migração da camada mock para banco PostgreSQL via Supabase;
-- **Autenticação e Sessão:** Mecanismos de login, recuperação de senha e controle de sessão baseados na superclasse `Usuario`;
-- **Políticas de Acesso (RLS):** Criação de regras de _Row Level Security_ no PostgreSQL para assegurar que responsáveis só visualizem seus dependentes e professores apenas suas turmas/ofertas;
-- **Server Actions e Formulários:** Implementação de mutações para cadastro de novas avaliações atitudinais, registro de pareceres e agendamento de intervenções MTSS.
+### Tipografia, espaçamento e formas
+
+- **Fonte:** Arial com Helvetica como alternativa, definida pelo token `font-ethos`.
+- **Escala tipográfica:** tokens `text-ethos-3xs` a `text-ethos-title`, cobrindo rótulos pequenos, texto de interface e títulos.
+- **Espaçamento:** escala `spacing-ethos-*` usada em margens, preenchimentos e intervalos entre elementos.
+- **Bordas:** raios `rounded-ethos-sm`, `rounded-ethos-md`, `rounded-ethos-lg` e `rounded-ethos-pill` distinguem controles, painéis e etiquetas de status.
+- **Largura de conteúdo:** a área geral usa até `70rem`; detalhes de estudante, até `47.5rem`. A tabela preserva uma largura mínima de `35rem` e recebe rolagem horizontal quando a tela é mais estreita.
+
+### Tema
+
+A interface mantém **um único tema claro**, sem alternância claro/escuro. O escopo atual é uma consulta direta à lista e aos detalhes de estudantes, um controle de tema não acrescentaria uma função necessária a esse fluxo e aumentaria a complexidade visual e de manutenção. A escolha mantém os dados com apresentação consistente e combina com a identidade clara do Ethos. O contraste das ações e dos textos é definido pelos pares de cores acima.
+
+### Responsividade
+
+O detalhe do estudante começa com uma coluna e passa a duas colunas no breakpoint `sm` do Tailwind (**640px**). A lista usa uma tabela com `overflow-x-auto` e largura mínima de `35rem`, preservando as colunas em telas menores por meio de rolagem horizontal. Os breakpoints padrão `md` (**768px**) e `lg` (**1024px**) ficam disponíveis para ajustes quando a interface ganhar mais conteúdo. As larguras de **375px, 768px e 1280px** são referências para validação visual; esta seção documenta as regras atuais, não registra que essa validação foi executada.
