@@ -1,64 +1,25 @@
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import projectLogo from "../../icon.jpg";
 
 export default function StudentNotFound(): React.ReactElement {
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        backgroundColor: "#FAFAF9",
-        color: "#0F172A",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-      }}
-    >
-
+    <main className="mx-auto w-full max-w-ethos-details px-ethos-5 py-ethos-8 font-ethos text-ethos-ink">
       <section
         aria-labelledby="student-not-found-title"
-        style={{
-          maxWidth: "560px",
-          margin: "7vh auto 0",
-          padding: "40px 28px",
-          textAlign: "center",
-          backgroundColor: "#FFFFFF",
-          border: "1px solid #E2E8F0",
-          borderTop: "4px solid #DC9750",
-          borderRadius: "14px",
-          boxShadow: "0 3px 12px rgba(15, 23, 42, 0.05)",
-        }}
+        className="mx-auto mt-ethos-12 w-full max-w-ethos-message rounded-ethos-lg border border-ethos-line border-t-4 border-t-ethos-orange bg-ethos-surface p-ethos-8 text-center shadow-ethos-panel"
       >
-        <p
-          style={{
-            margin: "0 0 8px",
-            color: "#A65E1D",
-            fontSize: "14px",
-            fontWeight: 700,
-            letterSpacing: "0.12em",
-          }}
-        >
+        <p className="mb-ethos-2 text-ethos-sm font-bold uppercase tracking-widest text-ethos-orange-strong">
           ERRO
         </p>
-        <h1
-          id="student-not-found-title"
-          style={{ margin: "0 0 10px", fontSize: "26px" }}
-        >
+        <h1 id="student-not-found-title" className="mb-ethos-2 text-ethos-title font-bold">
           Estudante não encontrado
         </h1>
-        <p style={{ margin: "0 0 24px", color: "#64748B", lineHeight: 1.6 }}>
+        <p className="mb-ethos-6 leading-relaxed text-ethos-muted">
           Não encontramos um estudante com esse identificador.
         </p>
         <Link
           href="/students"
-          style={{
-            display: "inline-block",
-            padding: "10px 16px",
-            borderRadius: "8px",
-            backgroundColor: "#DC9750",
-            color: "#FFFFFF",
-            fontWeight: 600,
-            textDecoration: "none",
-          }}
+          className="inline-flex rounded-ethos-sm bg-ethos-orange px-ethos-4 py-ethos-2 font-semibold text-ethos-ink no-underline hover:bg-ethos-orange-strong hover:text-ethos-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ethos-orange-strong"
         >
           Voltar para estudantes
         </Link>

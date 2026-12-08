@@ -14,18 +14,39 @@ export default async function StudentDetailsPage({
   if (!student) notFound();
 
   return (
-    <main style={{ maxWidth: "760px", margin: "0 auto", padding: "32px 20px", fontFamily: "system-ui, -apple-system, sans-serif", color: "#0F172A" }}>
-      <article style={{ marginTop: "20px", padding: "24px", background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", boxShadow: "0 1px 3px rgba(15, 23, 42, 0.06)" }}>
-        <h1 style={{ margin: "0 0 6px", fontSize: "26px" }}>{student.name}</h1>
-        <p style={{ margin: "0 0 24px", color: "#64748B" }}>{student.email}</p>
-        <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "18px" }}>
-          <div><dt>Matrícula</dt><dd>{student.registration}</dd></div>
-          <div><dt>Turma</dt><dd>{student.className} · Série {student.classSeries}</dd></div>
-          <div><dt>Status</dt><dd>{student.status}</dd></div>
-          <div><dt>Alerta atitudinal</dt><dd>{student.alertLevel}</dd></div>
-          <div><dt>Ativo</dt><dd>{student.active ? "Sim" : "Não"}</dd></div>
-          <div><dt>Cadastrado em</dt><dd>{student.createdAt}</dd></div>
-          <div><dt>Atualizado em</dt><dd>{student.updatedAt}</dd></div>
+    <main className="mx-auto max-w-ethos-details px-ethos-5 py-ethos-8 font-ethos text-ethos-ink">
+      <article className="mt-ethos-5 rounded-ethos-md border border-ethos-line bg-ethos-surface p-ethos-6 shadow-ethos-card">
+        <h1 className="mb-ethos-1 text-ethos-title font-bold">{student.name}</h1>
+        <p className="mb-ethos-6 text-ethos-muted">{student.email}</p>
+        <dl className="grid grid-cols-1 gap-ethos-5 sm:grid-cols-2">
+          <div>
+            <dt className="text-ethos-sm font-semibold text-ethos-muted">Matrícula</dt>
+            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.registration}</dd>
+          </div>
+          <div>
+            <dt className="text-ethos-sm font-semibold text-ethos-muted">Turma</dt>
+            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.className} · Série {student.classSeries}</dd>
+          </div>
+          <div>
+            <dt className="text-ethos-sm font-semibold text-ethos-muted">Status</dt>
+            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.status}</dd>
+          </div>
+          <div>
+            <dt className="text-ethos-sm font-semibold text-ethos-muted">Alerta atitudinal</dt>
+            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.alertLevel}</dd>
+          </div>
+          <div>
+            <dt className="text-ethos-sm font-semibold text-ethos-muted">Ativo</dt>
+            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.active ? "Sim" : "Não"}</dd>
+          </div>
+          <div>
+            <dt className="text-ethos-sm font-semibold text-ethos-muted">Cadastrado em</dt>
+            <dd className="mt-ethos-1 break-all text-ethos-base text-ethos-ink">{student.createdAt}</dd>
+          </div>
+          <div>
+            <dt className="text-ethos-sm font-semibold text-ethos-muted">Atualizado em</dt>
+            <dd className="mt-ethos-1 break-all text-ethos-base text-ethos-ink">{student.updatedAt}</dd>
+          </div>
         </dl>
       </article>
     </main>

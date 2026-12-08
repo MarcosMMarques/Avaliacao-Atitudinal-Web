@@ -10,9 +10,12 @@ export default function StudentDetailsLayout({
     <>
       <nav
         aria-label="Navegação dos detalhes do estudante"
-        style={{ maxWidth: "760px", margin: "0 auto", padding: "24px 20px 0" }}
+        className="mx-auto max-w-ethos-details px-ethos-5 pt-ethos-6"
       >
-        <Link href="/students" style={{ color: "#8A5524", textDecoration: "none" }}>
+        <Link
+          href="/students"
+          className="rounded-sm text-ethos-orange-strong no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ethos-orange-strong"
+        >
           ← Voltar para estudantes
         </Link>
       </nav>

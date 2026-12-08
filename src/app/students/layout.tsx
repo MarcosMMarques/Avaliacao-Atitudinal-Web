@@ -11,26 +11,13 @@ export default function StudentsLayout({
   return (
     <>
       <header
-        style={{
-          backgroundColor: "#FFFFFF",
-          borderBottom: "1px solid #E2E8F0",
-        }}
+        className="border-b border-ethos-line bg-ethos-surface"
       >
-        <div
-          style={{
-            maxWidth: "1120px",
-            minHeight: "64px",
-            margin: "0 auto",
-            padding: "10px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "14px",
-          }}
-        >
+        <div className="mx-auto flex min-h-16 max-w-ethos items-center gap-ethos-3 px-ethos-5 py-ethos-2">
           <Link
             href="/students"
             aria-label="Ethos — ir para a lista de estudantes"
-            style={{ display: "inline-flex", alignItems: "center", gap: "12px", color: "inherit", textDecoration: "none" }}
+            className="inline-flex items-center gap-ethos-3 text-inherit no-underline focus-visible:rounded-ethos-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ethos-orange-strong"
           >
             <Image
               src={projectLogo}
@@ -38,13 +25,13 @@ export default function StudentsLayout({
               width={40}
               height={40}
               priority
-              style={{ borderRadius: "10px", objectFit: "cover" }}
+              className="rounded-ethos-md object-cover"
             />
             <span>
-              <strong style={{ display: "block", fontSize: "18px", fontWeight: 700 }}>
+              <strong className="block text-ethos-lg font-bold">
                 Ethos
               </strong>
-              <span style={{ display: "block", color: "#64748B", fontSize: "14px" }}>
+              <span className="block text-ethos-sm text-ethos-muted">
                 Avaliação Atitudinal
               </span>
             </span>

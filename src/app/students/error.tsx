@@ -14,42 +14,19 @@ export default function StudentsError({
     <main
       role="alert"
       aria-live="assertive"
-      style={{
-        maxWidth: "1120px",
-        margin: "0 auto",
-        padding: "32px 20px",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        color: "#0F172A",
-      }}
+      className="mx-auto max-w-ethos px-ethos-5 py-ethos-8 font-ethos text-ethos-ink"
     >
-      <section
-        style={{
-          padding: "24px",
-          backgroundColor: "#FFFFFF",
-          border: "1px solid #F1C18D",
-          borderLeft: "4px solid #DC9750",
-          borderRadius: "12px",
-        }}
-      >
-        <h1 style={{ margin: "0 0 8px", fontSize: "20px" }}>
+      <section className="rounded-ethos-md border border-ethos-monitor-line border-l-4 border-l-ethos-orange bg-ethos-surface p-ethos-6">
+        <h1 className="mb-ethos-2 text-ethos-lg font-semibold">
           Não foi possível carregar os estudantes
         </h1>
-        <p style={{ margin: "0 0 18px", color: "#64748B" }}>
+        <p className="mb-ethos-5 text-ethos-muted">
           Ocorreu um erro inesperado. Tente novamente.
         </p>
         <button
           type="button"
           onClick={reset}
-          style={{
-            padding: "9px 14px",
-            backgroundColor: "#DC9750",
-            color: "#FFFFFF",
-            border: "none",
-            borderRadius: "8px",
-            fontSize: "14px",
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
+          className="cursor-pointer rounded-ethos-sm bg-ethos-orange px-ethos-4 py-ethos-2 text-ethos-ink font-semibold hover:bg-ethos-orange-strong hover:text-ethos-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ethos-orange-strong"
         >
           Tentar novamente
         </button>

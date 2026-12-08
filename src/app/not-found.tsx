@@ -6,79 +6,41 @@ import projectLogo from "./icon.jpg";
 export default function NotFound(): React.ReactElement {
   return (
     <main
-      style={{
-        minHeight: "100vh",
-        padding: "20px",
-        backgroundColor: "#FAFAF9",
-        color: "#0F172A",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-      }}
+      className="flex min-h-screen flex-col bg-ethos-page px-ethos-5 py-ethos-5 font-ethos text-ethos-ink"
     >
-      <header style={{ maxWidth: "1120px", margin: "0 auto" }}>
+      <header className="mx-auto w-full max-w-ethos">
         <Link
           href="/students"
           aria-label="Ethos — ir para a lista de estudantes"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "12px",
-            color: "inherit",
-            textDecoration: "none",
-          }}
+          className="inline-flex items-center gap-ethos-3 text-inherit no-underline focus-visible:rounded-ethos-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ethos-orange-strong"
         >
           <Image
             src={projectLogo}
             alt="Logo do Ethos"
             width={40}
             height={40}
-            style={{ borderRadius: "10px", objectFit: "cover" }}
+            className="rounded-ethos-md object-cover"
           />
-          <strong style={{ fontSize: "18px" }}>Ethos</strong>
+          <strong className="text-ethos-lg">Ethos</strong>
         </Link>
       </header>
 
       <section
         aria-labelledby="not-found-title"
-        style={{
-          maxWidth: "560px",
-          margin: "12vh auto 0",
-          padding: "40px 28px",
-          textAlign: "center",
-          backgroundColor: "#FFFFFF",
-          border: "1px solid #E2E8F0",
-          borderTop: "4px solid #DC9750",
-          borderRadius: "14px",
-          boxShadow: "0 3px 12px rgba(15, 23, 42, 0.05)",
-        }}
+        className="mx-auto my-auto w-full max-w-ethos-message rounded-ethos-lg border border-ethos-line border-t-4 border-t-ethos-orange bg-ethos-surface p-ethos-8 text-center shadow-ethos-panel"
       >
-        <p
-          style={{
-            margin: "0 0 8px",
-            color: "#A65E1D",
-            fontSize: "14px",
-            fontWeight: 700,
-            letterSpacing: "0.12em",
-          }}
-        >
+        <p className="mb-ethos-2 text-ethos-sm font-bold uppercase tracking-widest text-ethos-orange-strong">
           ERRO 404
         </p>
-        <h1 id="not-found-title" style={{ margin: "0 0 10px", fontSize: "26px" }}>
+        <h1 id="not-found-title" className="mb-ethos-2 text-ethos-title font-bold">
           Página não encontrada
         </h1>
-        <p style={{ margin: "0 0 24px", color: "#64748B", lineHeight: 1.6 }}>
+        <p className="mb-ethos-6 leading-relaxed text-ethos-muted">
           O endereço acessado não corresponde a uma página disponível no Ethos.
         </p>
         <Link
           href="/students"
-          style={{
-            display: "inline-block",
-            padding: "10px 16px",
-            borderRadius: "8px",
-            backgroundColor: "#DC9750",
-            color: "#FFFFFF",
-            fontWeight: 600,
-            textDecoration: "none",
-          }}
+          className="inline-flex rounded-ethos-sm bg-ethos-orange px-ethos-4 py-ethos-2 font-semibold text-ethos-ink no-underline hover:bg-ethos-orange-strong hover:text-ethos-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ethos-orange-strong"
         >
           Ir para estudantes
         </Link>

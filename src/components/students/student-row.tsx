@@ -44,7 +44,7 @@ export function StudentRow({ student }: StudentRowProps): React.ReactElement {
           role="status"
           aria-label={`Status da matrícula: ${statusLabel}`}
           className={cn(
-            "inline-block whitespace-nowrap rounded-ethos-pill border px-ethos-2 py-ethos-0.5 text-ethos-xs font-semibold",
+            "inline-block whitespace-nowrap rounded-ethos-pill border px-ethos-2 py-ethos-1 text-ethos-xs font-semibold",
             statusStyle,
           )}
         >

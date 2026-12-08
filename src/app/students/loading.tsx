@@ -6,28 +6,17 @@ export default function StudentsLoading(): React.ReactElement {
       role="status"
       aria-live="polite"
       aria-label="Carregando estudantes"
-      style={{
-        maxWidth: "1120px",
-        margin: "0 auto",
-        padding: "32px 20px",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        color: "#334155",
-      }}
+      className="mx-auto max-w-ethos px-ethos-5 py-ethos-8 font-ethos text-ethos-text"
     >
-      <p style={{ margin: "0 0 18px", fontSize: "15px" }}>
+      <p className="mb-ethos-5 text-ethos-sm">
         Carregando estudantes...
       </p>
-      <div
-        aria-hidden="true"
-        style={{
-          height: "220px",
-          border: "1px solid #E2E8F0",
-          borderTop: "3px solid #DC9750",
-          borderRadius: "12px",
-          background:
-            "linear-gradient(#FFF8F1 52px, transparent 52px), repeating-linear-gradient(to bottom, #FFFFFF 0, #FFFFFF 55px, #E2E8F0 56px, #FFFFFF 57px)",
-        }}
-      />
+      <div aria-hidden="true" className="animate-pulse overflow-hidden rounded-ethos-md border border-ethos-line border-t-4 border-t-ethos-orange bg-ethos-surface">
+        <div className="h-ethos-12 border-b border-ethos-line bg-ethos-orange-soft" />
+        <div className="h-ethos-12 border-b border-ethos-line" />
+        <div className="h-ethos-12 border-b border-ethos-line" />
+        <div className="h-ethos-12" />
+      </div>
     </main>
   );
 }

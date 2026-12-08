@@ -45,29 +45,10 @@ export default function StudentsPage(): React.ReactElement {
   return (
     <main
       aria-label="Página de listagem de estudantes do sistema Ethos"
-      style={{
-        maxWidth: "1120px",
-        margin: "0 auto",
-        padding: "32px 20px",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        color: "#0F172A",
-      }}
+      className="mx-auto max-w-ethos px-ethos-5 py-ethos-8 font-ethos text-ethos-ink"
     >
-      <header
-        style={{
-          marginBottom: "28px",
-          borderLeft: "4px solid #DC9750",
-          paddingLeft: "16px",
-        }}
-      >
-        <h1
-          style={{
-            margin: "0 0 8px 0",
-            fontSize: "28px",
-            fontWeight: 700,
-            color: "#0F172A",
-          }}
-        >
+      <header className="mb-ethos-6 border-l-4 border-ethos-orange pl-ethos-4">
+        <h1 className="mb-ethos-2 text-ethos-title font-bold text-ethos-ink">
           Estudantes Matriculados
         </h1>
       </header>
@@ -76,14 +57,7 @@ export default function StudentsPage(): React.ReactElement {
         <section
           role="status"
           aria-live="polite"
-          style={{
-            padding: "40px 24px",
-            textAlign: "center",
-            backgroundColor: "#F8FAFC",
-            border: "1px dashed #CBD5E1",
-            borderRadius: "12px",
-            color: "#334155",
-          }}
+          className="rounded-ethos-md border border-dashed border-ethos-neutral-line bg-ethos-surface-muted px-ethos-6 py-ethos-10 text-center text-ethos-text"
         >
           Carregando estudantes do sistema Ethos...
         </section>
@@ -91,13 +65,7 @@ export default function StudentsPage(): React.ReactElement {
         <section
           role="alert"
           aria-live="assertive"
-          style={{
-            padding: "24px",
-            backgroundColor: "#FEF2F2",
-            border: "1px solid #FECACA",
-            borderRadius: "12px",
-            color: "#991B1B",
-          }}
+          className="rounded-ethos-md border border-ethos-danger-line bg-ethos-danger-bg p-ethos-6 text-ethos-danger-text"
         >
           <strong>Erro ao carregar estudantes:</strong> {errorMessage}
         </section>
@@ -105,55 +73,34 @@ export default function StudentsPage(): React.ReactElement {
         <section
           role="status"
           aria-live="polite"
-          style={{
-            padding: "40px 24px",
-            textAlign: "center",
-            backgroundColor: "#F8FAFC",
-            border: "1px solid #E2E8F0",
-            borderRadius: "12px",
-            color: "#475569",
-          }}
+          className="rounded-ethos-md border border-ethos-line bg-ethos-surface-muted px-ethos-6 py-ethos-10 text-center text-ethos-neutral-text"
         >
           Nenhum estudante cadastrado no momento.
         </section>
       ) : (
         <section aria-label="Lista de estudantes">
-          <div
-            style={{
-              overflowX: "auto",
-              backgroundColor: "#FFFFFF",
-              border: "1px solid #E2E8F0",
-              borderTop: "3px solid #DC9750",
-              borderRadius: "12px",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
-            }}
-          >
+          <div className="overflow-x-auto rounded-ethos-md border border-ethos-line border-t-4 border-t-ethos-orange bg-ethos-surface shadow-ethos-card">
             <table
               aria-label="Estudantes matriculados"
-              style={{
-                width: "100%",
-                minWidth: "560px",
-                borderCollapse: "collapse",
-                textAlign: "left",
-              }}
+              className="min-w-ethos-table w-full border-collapse text-left"
             >
-              <thead style={{ backgroundColor: "#FFF8F1" }}>
+              <thead className="bg-ethos-orange-soft">
                 <tr>
                   <th
                     scope="col"
-                    style={{ padding: "13px 20px", color: "#8A5524", fontSize: "13px" }}
+                    className="px-ethos-5 py-ethos-3 text-left text-ethos-sm font-semibold text-ethos-orange-strong"
                   >
                     Nome
                   </th>
                   <th
                     scope="col"
-                    style={{ padding: "13px 20px", color: "#8A5524", fontSize: "13px" }}
+                    className="px-ethos-5 py-ethos-3 text-left text-ethos-sm font-semibold text-ethos-orange-strong"
                   >
                     Matrícula
                   </th>
                   <th
                     scope="col"
-                    style={{ padding: "13px 20px", color: "#8A5524", fontSize: "13px" }}
+                    className="px-ethos-5 py-ethos-3 text-left text-ethos-sm font-semibold text-ethos-orange-strong"
                   >
                     Status
                   </th>

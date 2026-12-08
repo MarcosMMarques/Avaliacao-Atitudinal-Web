@@ -23,6 +23,9 @@
   --color-ethos-neutral-bg: #F1F5F9;
   --color-ethos-neutral-text: #475569;
   --color-ethos-neutral-line: #CBD5E1;
+  --color-ethos-danger-bg: #FEF2F2;
+  --color-ethos-danger-text: #991B1B;
+  --color-ethos-danger-line: #FECACA;
 
   --font-ethos: Arial, Helvetica, sans-serif;
 
@@ -43,11 +46,19 @@
   --spacing-ethos-8: 2rem;
   --spacing-ethos-10: 2.5rem;
   --spacing-ethos-12: 3rem;
+  --spacing-ethos-table: 35rem;
 
   --radius-ethos-sm: 0.5rem;
   --radius-ethos-md: 0.75rem;
   --radius-ethos-lg: 0.875rem;
   --radius-ethos-pill: 9999px;
+
+  --container-ethos: 70rem;
+  --container-ethos-details: 47.5rem;
+  --container-ethos-message: 35rem;
+
+  --shadow-ethos-card: 0 2px 8px rgb(15 23 42 / 4%);
+  --shadow-ethos-panel: 0 3px 12px rgb(15 23 42 / 5%);
 }
 
 html {
