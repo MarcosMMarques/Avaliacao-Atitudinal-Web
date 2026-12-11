@@ -1,8 +1,30 @@
 import { notFound } from "next/navigation";
+import { cn } from "../../../lib/utils/cn";
 import { getStudent } from "../../../lib/data";
+import type { AlertLevel, StudentStatus } from "../../../types/domain";
 
 type StudentDetailsPageProps = {
   readonly params: Promise<{ readonly studentId: string }>;
+};
+
+const STATUS_LABELS: Readonly<Record<StudentStatus, string>> = {
+  active: "Ativo",
+  in_monitoring: "Monitoramento",
+  transferred: "Transferido",
+  inactive: "Inativo",
+};
+
+const STATUS_STYLES: Readonly<Record<StudentStatus, string>> = {
+  active: "border-ethos-success-line bg-ethos-success-bg text-ethos-success-text",
+  in_monitoring: "border-ethos-monitor-line bg-ethos-monitor-bg text-ethos-monitor-text",
+  transferred: "border-ethos-info-line bg-ethos-info-bg text-ethos-info-text",
+  inactive: "border-ethos-neutral-line bg-ethos-neutral-bg text-ethos-neutral-text",
+};
+
+const ALERT_LABELS: Readonly<Record<AlertLevel, string>> = {
+  NORMAL: "Normal",
+  ATENCAO: "Atenção",
+  PRIORITARIO: "Prioritário",
 };
 
 export default async function StudentDetailsPage({
@@ -13,39 +35,93 @@ export default async function StudentDetailsPage({
 
   if (!student) notFound();
 
+  const statusLabel = STATUS_LABELS[student.status];
+
   return (
     <main className="mx-auto max-w-ethos-details px-ethos-4 py-ethos-6 font-ethos text-ethos-ink sm:px-ethos-5 sm:py-ethos-8 md:px-ethos-6">
-      <article className="mt-ethos-5 rounded-ethos-md border border-ethos-line bg-ethos-surface p-ethos-4 shadow-ethos-card sm:p-ethos-6">
-        <h1 className="mb-ethos-1 text-ethos-lg font-bold sm:text-ethos-title">{student.name}</h1>
-        <p className="mb-ethos-6 text-ethos-muted">{student.email}</p>
-        <dl className="grid grid-cols-1 gap-ethos-4 sm:grid-cols-2 sm:gap-ethos-5 md:gap-ethos-6 lg:grid-cols-3">
-          <div>
-            <dt className="text-ethos-sm font-semibold text-ethos-muted">Matrícula</dt>
-            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.registration}</dd>
+      <article className="overflow-hidden rounded-ethos-lg border border-ethos-line bg-ethos-surface shadow-ethos-card">
+        <header className="border-l-4 border-l-ethos-orange bg-ethos-orange-soft px-ethos-4 py-ethos-5 sm:px-ethos-6 sm:py-ethos-6">
+          <p className="mb-ethos-2 text-ethos-2xs font-bold uppercase tracking-widest text-ethos-orange-strong">
+            Perfil do estudante
+          </p>
+          <div className="flex flex-col gap-ethos-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0">
+              <h1 className="break-words text-ethos-lg font-bold sm:text-ethos-title">
+                {student.name}
+              </h1>
+              <p className="mt-ethos-1 break-all text-ethos-sm text-ethos-muted">
+                {student.email}
+              </p>
+            </div>
+            <span
+              role="status"
+              aria-label={`Status da matrícula: ${statusLabel}`}
+              className={cn(
+                "inline-flex w-fit shrink-0 rounded-ethos-pill border px-ethos-3 py-ethos-1 text-ethos-xs font-semibold",
+                STATUS_STYLES[student.status],
+              )}
+            >
+              {statusLabel}
+            </span>
           </div>
-          <div>
-            <dt className="text-ethos-sm font-semibold text-ethos-muted">Turma</dt>
-            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.className} · Série {student.classSeries}</dd>
+        </header>
+
+        <dl className="grid grid-cols-1 gap-ethos-3 p-ethos-4 sm:grid-cols-2 sm:gap-ethos-4 sm:p-ethos-6 lg:grid-cols-3">
+          <div className="min-w-0 rounded-ethos-sm border border-ethos-line bg-ethos-surface p-ethos-3">
+            <dt className="text-ethos-2xs font-semibold uppercase tracking-wide text-ethos-muted">
+              ID do estudante
+            </dt>
+            <dd className="mt-ethos-1 break-all font-mono text-ethos-xs text-ethos-ink">
+              {student.id}
+            </dd>
           </div>
-          <div>
-            <dt className="text-ethos-sm font-semibold text-ethos-muted">Status</dt>
-            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.status}</dd>
+          <div className="rounded-ethos-sm border border-ethos-line bg-ethos-surface p-ethos-3">
+            <dt className="text-ethos-2xs font-semibold uppercase tracking-wide text-ethos-muted">
+              Matrícula
+            </dt>
+            <dd className="mt-ethos-1 text-ethos-base font-semibold text-ethos-ink">
+              {student.registration}
+            </dd>
           </div>
-          <div>
-            <dt className="text-ethos-sm font-semibold text-ethos-muted">Alerta atitudinal</dt>
-            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.alertLevel}</dd>
+          <div className="rounded-ethos-sm border border-ethos-line bg-ethos-surface p-ethos-3">
+            <dt className="text-ethos-2xs font-semibold uppercase tracking-wide text-ethos-muted">
+              Turma · Série
+            </dt>
+            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">
+              {student.className} · Série {student.classSeries}
+            </dd>
           </div>
-          <div>
-            <dt className="text-ethos-sm font-semibold text-ethos-muted">Ativo</dt>
-            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">{student.active ? "Sim" : "Não"}</dd>
+          <div className="rounded-ethos-sm border border-ethos-line bg-ethos-surface p-ethos-3">
+            <dt className="text-ethos-2xs font-semibold uppercase tracking-wide text-ethos-muted">
+              Alerta atitudinal
+            </dt>
+            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">
+              {ALERT_LABELS[student.alertLevel]}
+            </dd>
           </div>
-          <div>
-            <dt className="text-ethos-sm font-semibold text-ethos-muted">Cadastrado em</dt>
-            <dd className="mt-ethos-1 break-all text-ethos-base text-ethos-ink">{student.createdAt}</dd>
+          <div className="rounded-ethos-sm border border-ethos-line bg-ethos-surface p-ethos-3">
+            <dt className="text-ethos-2xs font-semibold uppercase tracking-wide text-ethos-muted">
+              Conta ativa
+            </dt>
+            <dd className="mt-ethos-1 text-ethos-base text-ethos-ink">
+              {student.active ? "Sim" : "Não"}
+            </dd>
           </div>
-          <div>
-            <dt className="text-ethos-sm font-semibold text-ethos-muted">Atualizado em</dt>
-            <dd className="mt-ethos-1 break-all text-ethos-base text-ethos-ink">{student.updatedAt}</dd>
+          <div className="min-w-0 rounded-ethos-sm border border-ethos-line bg-ethos-surface p-ethos-3">
+            <dt className="text-ethos-2xs font-semibold uppercase tracking-wide text-ethos-muted">
+              Cadastrado em
+            </dt>
+            <dd className="mt-ethos-1 break-all text-ethos-xs text-ethos-ink sm:text-ethos-sm">
+              {student.createdAt}
+            </dd>
+          </div>
+          <div className="min-w-0 rounded-ethos-sm border border-ethos-line bg-ethos-surface p-ethos-3">
+            <dt className="text-ethos-2xs font-semibold uppercase tracking-wide text-ethos-muted">
+              Atualizado em
+            </dt>
+            <dd className="mt-ethos-1 break-all text-ethos-xs text-ethos-ink sm:text-ethos-sm">
+              {student.updatedAt}
+            </dd>
           </div>
         </dl>
       </article>
