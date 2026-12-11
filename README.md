@@ -1,14 +1,23 @@
-# Ethos — Sistema de Avaliação Atitudinal Formativa
+<div align="center"  >
+  <h1 align="center" >
+    Ethos
+    <br />
+  </h1>
+ <img src="https://skillicons.dev/icons?i=react" alt=""> &nbsp;
+ <img src="https://skillicons.dev/icons?i=ts" alt=""> &nbsp;
+ <img src="https://skillicons.dev/icons?i=supabase" alt=""> &nbsp;
+ <img src="https://skillicons.dev/icons?i=postgres" alt=""> &nbsp;
+</div>
 
-> **Marco 1:** Modelo de Domínio e Interface Mock
-> **Disciplina:** Desenvolvimento Web
+> **Ethos** - Sistema de Avaliação Atitudinal Formativa </br>
+> **Disciplina:** Desenvolvimento Web </br>
 > **Instituição:** IFNMG (Instituto Federal do Norte de Minas Gerais)
 
 ---
 
 ## 1. Descrição do Sistema e Escopo da Equipe
 
-O **Ethos** é uma plataforma web para acompanhamento e registro da **avaliação atitudinal** no ambiente escolar, concebida sob uma perspectiva estritamente **formativa, diagnóstica e emancipatória** — rompendo intencionalmente com práticas punitivas ou de mensuração disciplinar.
+O **Ethos** é uma plataforma web para acompanhamento e registro da **avaliação atitudinal** no ambiente escolar, concebida sob uma perspectiva estritamente **formativa, diagnóstica e emancipatória**.
 
 ### Visão e Escopo de Domínio
 
@@ -225,7 +234,7 @@ As decisões visuais são centralizadas em `src/app/globals.css`, nos tokens Tai
 - **Escala tipográfica:** tokens `text-ethos-3xs` a `text-ethos-title`, cobrindo rótulos pequenos, texto de interface e títulos.
 - **Espaçamento:** escala `spacing-ethos-*` usada em margens, preenchimentos e intervalos entre elementos.
 - **Bordas:** raios `rounded-ethos-sm`, `rounded-ethos-md`, `rounded-ethos-lg` e `rounded-ethos-pill` distinguem controles, painéis e etiquetas de status.
-- **Largura de conteúdo:** a área geral usa até `70rem`; detalhes de estudante, até `47.5rem`. A tabela preserva uma largura mínima de `35rem` e recebe rolagem horizontal quando a tela é mais estreita.
+- **Largura de conteúdo:** a área geral usa até `70rem`; detalhes de estudante, até `47.5rem`. A tabela fica compacta e usa layout fixo em telas pequenas; a partir de `sm`, preserva uma largura mínima de `35rem` dentro de uma área com rolagem horizontal.
 
 ### Tema
 
@@ -233,4 +242,4 @@ A interface mantém **um único tema claro**, sem alternância claro/escuro. O e
 
 ### Responsividade
 
-O detalhe do estudante começa com uma coluna e passa a duas colunas no breakpoint `sm` do Tailwind (**640px**). A lista usa uma tabela com `overflow-x-auto` e largura mínima de `35rem`, preservando as colunas em telas menores por meio de rolagem horizontal. Os breakpoints padrão `md` (**768px**) e `lg` (**1024px**) ficam disponíveis para ajustes quando a interface ganhar mais conteúdo. As larguras de **375px, 768px e 1280px** são referências para validação visual; esta seção documenta as regras atuais, não registra que essa validação foi executada.
+O layout ajusta margens e espaçamentos em `sm` (**640px**), `md` (**768px**) e `lg` (**1024px**). A tabela reduz fonte e preenchimento e usa colunas fixas em telas pequenas; a partir de `sm`, amplia o espaçamento e permite rolagem horizontal caso necessário. Os detalhes do estudante passam de uma coluna para duas em `sm` e para três em `lg`. As larguras de **375px, 768px e 1280px** são referências para validação visual; esta seção documenta as regras atuais, não registra que essa validação foi executada.
