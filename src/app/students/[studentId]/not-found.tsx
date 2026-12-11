@@ -3,10 +3,10 @@ import React from "react";
 
 export default function StudentNotFound(): React.ReactElement {
   return (
-    <main className="mx-auto w-full max-w-ethos-details px-ethos-5 py-ethos-8 font-ethos text-ethos-ink">
+    <main className="mx-auto w-full max-w-ethos-details px-ethos-4 py-ethos-6 font-ethos text-ethos-ink sm:px-ethos-5 sm:py-ethos-8 md:px-ethos-6">
       <section
         aria-labelledby="student-not-found-title"
-        className="mx-auto mt-ethos-12 w-full max-w-ethos-message rounded-ethos-lg border border-ethos-line border-t-4 border-t-ethos-orange bg-ethos-surface p-ethos-8 text-center shadow-ethos-panel"
+        className="mx-auto mt-ethos-8 w-full max-w-ethos-message rounded-ethos-lg border border-ethos-line border-t-4 border-t-ethos-orange bg-ethos-surface p-ethos-4 text-center shadow-ethos-panel sm:mt-ethos-12 sm:p-ethos-8"
       >
         <p className="mb-ethos-2 text-ethos-sm font-bold uppercase tracking-widest text-ethos-orange-strong">
           ERRO

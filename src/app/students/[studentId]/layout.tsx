@@ -10,7 +10,7 @@ export default function StudentDetailsLayout({
     <>
       <nav
         aria-label="Navegação dos detalhes do estudante"
-        className="mx-auto max-w-ethos-details px-ethos-5 pt-ethos-6"
+        className="mx-auto max-w-ethos-details px-ethos-4 pt-ethos-5 sm:px-ethos-5 sm:pt-ethos-6 md:px-ethos-6"
       >
         <Link
           href="/students"

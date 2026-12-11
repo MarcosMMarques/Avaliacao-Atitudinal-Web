@@ -14,9 +14,9 @@ export default function StudentsError({
     <main
       role="alert"
       aria-live="assertive"
-      className="mx-auto max-w-ethos px-ethos-5 py-ethos-8 font-ethos text-ethos-ink"
+      className="mx-auto max-w-ethos px-ethos-4 py-ethos-6 font-ethos text-ethos-ink sm:px-ethos-5 sm:py-ethos-8 md:px-ethos-6 lg:px-ethos-8"
     >
-      <section className="rounded-ethos-md border border-ethos-monitor-line border-l-4 border-l-ethos-orange bg-ethos-surface p-ethos-6">
+      <section className="rounded-ethos-md border border-ethos-monitor-line border-l-4 border-l-ethos-orange bg-ethos-surface p-ethos-4 sm:p-ethos-6">
         <h1 className="mb-ethos-2 text-ethos-lg font-semibold">
           Não foi possível carregar os estudantes
         </h1>

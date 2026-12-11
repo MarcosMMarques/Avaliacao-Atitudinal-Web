@@ -45,10 +45,10 @@ export default function StudentsPage(): React.ReactElement {
   return (
     <main
       aria-label="Página de listagem de estudantes do sistema Ethos"
-      className="mx-auto max-w-ethos px-ethos-5 py-ethos-8 font-ethos text-ethos-ink"
+      className="mx-auto max-w-ethos px-ethos-4 py-ethos-6 font-ethos text-ethos-ink sm:px-ethos-5 sm:py-ethos-8 md:px-ethos-6 lg:px-ethos-8"
     >
       <header className="mb-ethos-6 border-l-4 border-ethos-orange pl-ethos-4">
-        <h1 className="mb-ethos-2 text-ethos-title font-bold text-ethos-ink">
+        <h1 className="mb-ethos-2 text-ethos-lg font-bold text-ethos-ink sm:text-ethos-title">
           Estudantes Matriculados
         </h1>
       </header>
@@ -82,25 +82,25 @@ export default function StudentsPage(): React.ReactElement {
           <div className="overflow-x-auto rounded-ethos-md border border-ethos-line border-t-4 border-t-ethos-orange bg-ethos-surface shadow-ethos-card">
             <table
               aria-label="Estudantes matriculados"
-              className="min-w-ethos-table w-full border-collapse text-left"
+              className="w-full min-w-0 table-fixed border-collapse text-left sm:min-w-ethos-table sm:table-auto"
             >
               <thead className="bg-ethos-orange-soft">
                 <tr>
                   <th
                     scope="col"
-                    className="px-ethos-5 py-ethos-3 text-left text-ethos-sm font-semibold text-ethos-orange-strong"
+                    className="px-ethos-2 py-ethos-2 text-left text-ethos-2xs font-semibold text-ethos-orange-strong sm:px-ethos-5 sm:py-ethos-3 sm:text-ethos-sm"
                   >
                     Nome
                   </th>
                   <th
                     scope="col"
-                    className="px-ethos-5 py-ethos-3 text-left text-ethos-sm font-semibold text-ethos-orange-strong"
+                    className="px-ethos-2 py-ethos-2 text-left text-ethos-2xs font-semibold text-ethos-orange-strong sm:px-ethos-5 sm:py-ethos-3 sm:text-ethos-sm"
                   >
                     Matrícula
                   </th>
                   <th
                     scope="col"
-                    className="px-ethos-5 py-ethos-3 text-left text-ethos-sm font-semibold text-ethos-orange-strong"
+                    className="px-ethos-2 py-ethos-2 text-left text-ethos-2xs font-semibold text-ethos-orange-strong sm:px-ethos-5 sm:py-ethos-3 sm:text-ethos-sm"
                   >
                     Status
                   </th>

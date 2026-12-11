@@ -6,7 +6,7 @@ import projectLogo from "./icon.jpg";
 export default function NotFound(): React.ReactElement {
   return (
     <main
-      className="flex min-h-screen flex-col bg-ethos-page px-ethos-5 py-ethos-5 font-ethos text-ethos-ink"
+      className="flex min-h-screen flex-col bg-ethos-page px-ethos-4 py-ethos-4 font-ethos text-ethos-ink sm:px-ethos-5 sm:py-ethos-5"
     >
       <header className="mx-auto w-full max-w-ethos">
         <Link
@@ -27,7 +27,7 @@ export default function NotFound(): React.ReactElement {
 
       <section
         aria-labelledby="not-found-title"
-        className="mx-auto my-auto w-full max-w-ethos-message rounded-ethos-lg border border-ethos-line border-t-4 border-t-ethos-orange bg-ethos-surface p-ethos-8 text-center shadow-ethos-panel"
+        className="mx-auto my-auto w-full max-w-ethos-message rounded-ethos-lg border border-ethos-line border-t-4 border-t-ethos-orange bg-ethos-surface p-ethos-4 text-center shadow-ethos-panel sm:p-ethos-8"
       >
         <p className="mb-ethos-2 text-ethos-sm font-bold uppercase tracking-widest text-ethos-orange-strong">
           ERRO 404

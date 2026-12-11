@@ -27,7 +27,7 @@ export function StudentRow({ student }: StudentRowProps): React.ReactElement {
 
   return (
     <tr>
-      <th scope="row" className="border-b border-ethos-line px-ethos-5 py-ethos-4 text-left font-semibold">
+      <th scope="row" className="break-words border-b border-ethos-line px-ethos-2 py-ethos-3 text-left text-ethos-xs font-semibold sm:px-ethos-5 sm:py-ethos-4 sm:text-ethos-sm md:px-ethos-6">
         <Link
           href={`/students/${student.id}`}
           aria-label={`Ver detalhes de ${student.name}`}
@@ -36,15 +36,15 @@ export function StudentRow({ student }: StudentRowProps): React.ReactElement {
           {student.name}
         </Link>
       </th>
-      <td className="whitespace-nowrap border-b border-ethos-line px-ethos-5 py-ethos-4 text-ethos-text">
+      <td className="whitespace-nowrap border-b border-ethos-line px-ethos-2 py-ethos-3 text-ethos-2xs text-ethos-text sm:px-ethos-5 sm:py-ethos-4 sm:text-ethos-sm md:px-ethos-6">
         {student.registration}
       </td>
-      <td className="border-b border-ethos-line px-ethos-5 py-ethos-4">
+      <td className="border-b border-ethos-line px-ethos-2 py-ethos-3 sm:px-ethos-5 sm:py-ethos-4 md:px-ethos-6">
         <span
           role="status"
           aria-label={`Status da matrícula: ${statusLabel}`}
           className={cn(
-            "inline-block whitespace-nowrap rounded-ethos-pill border px-ethos-2 py-ethos-1 text-ethos-xs font-semibold",
+            "inline-block whitespace-nowrap rounded-ethos-pill border px-ethos-1 py-ethos-1 text-ethos-2xs font-semibold sm:px-ethos-2 sm:text-ethos-xs",
             statusStyle,
           )}
         >

@@ -13,7 +13,7 @@ export default function StudentsLayout({
       <header
         className="border-b border-ethos-line bg-ethos-surface"
       >
-        <div className="mx-auto flex min-h-16 max-w-ethos items-center gap-ethos-3 px-ethos-5 py-ethos-2">
+        <div className="mx-auto flex min-h-16 max-w-ethos items-center gap-ethos-3 px-ethos-4 py-ethos-2 sm:px-ethos-5 md:px-ethos-6 lg:px-ethos-8">
           <Link
             href="/students"
             aria-label="Ethos — ir para a lista de estudantes"

@@ -6,7 +6,7 @@ export default function StudentsLoading(): React.ReactElement {
       role="status"
       aria-live="polite"
       aria-label="Carregando estudantes"
-      className="mx-auto max-w-ethos px-ethos-5 py-ethos-8 font-ethos text-ethos-text"
+      className="mx-auto max-w-ethos px-ethos-4 py-ethos-6 font-ethos text-ethos-text sm:px-ethos-5 sm:py-ethos-8 md:px-ethos-6 lg:px-ethos-8"
     >
       <p className="mb-ethos-5 text-ethos-sm">
         Carregando estudantes...
