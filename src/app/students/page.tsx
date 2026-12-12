@@ -1,46 +1,9 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
+import type { ReactElement } from "react";
 import { StudentRow } from "../../components/students/student-row";
 import { listStudents } from "../../lib/data";
-import type { Student } from "../../types/domain";
 
-export default function StudentsPage(): React.ReactElement {
-  const [students, setStudents] = useState<Student[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadStudents(): Promise<void> {
-      setIsLoading(true);
-      setErrorMessage(null);
-
-      try {
-        const result = await listStudents();
-        if (!cancelled) {
-          setStudents(result);
-          setIsLoading(false);
-        }
-      } catch (err: unknown) {
-        if (!cancelled) {
-          const message =
-            err instanceof Error
-              ? err.message
-              : "Não foi possível carregar a lista de estudantes.";
-          setErrorMessage(message);
-          setIsLoading(false);
-        }
-      }
-    }
-
-    void loadStudents();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+export default async function StudentsPage(): Promise<ReactElement> {
+  const students = await listStudents();
 
   return (
     <main
@@ -53,23 +16,7 @@ export default function StudentsPage(): React.ReactElement {
         </h1>
       </header>
 
-      {isLoading ? (
-        <section
-          role="status"
-          aria-live="polite"
-          className="rounded-ethos-md border border-dashed border-ethos-neutral-line bg-ethos-surface-muted px-ethos-6 py-ethos-10 text-center text-ethos-text"
-        >
-          Carregando estudantes do sistema Ethos...
-        </section>
-      ) : errorMessage !== null ? (
-        <section
-          role="alert"
-          aria-live="assertive"
-          className="rounded-ethos-md border border-ethos-danger-line bg-ethos-danger-bg p-ethos-6 text-ethos-danger-text"
-        >
-          <strong>Erro ao carregar estudantes:</strong> {errorMessage}
-        </section>
-      ) : students.length === 0 ? (
+      {students.length === 0 ? (
         <section
           role="status"
           aria-live="polite"
