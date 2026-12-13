@@ -1,245 +1,214 @@
 <div align="center"  >
   <h1 align="center" >
     Ethos
-    <br />
   </h1>
- <img src="https://skillicons.dev/icons?i=react" alt=""> &nbsp;
- <img src="https://skillicons.dev/icons?i=ts" alt=""> &nbsp;
- <img src="https://skillicons.dev/icons?i=supabase" alt=""> &nbsp;
- <img src="https://skillicons.dev/icons?i=postgres" alt=""> &nbsp;
+  <img src="https://skillicons.dev/icons?i=react" alt=""> &nbsp;
+  <img src="https://skillicons.dev/icons?i=ts" alt=""> &nbsp;
+  <img src="https://skillicons.dev/icons?i=supabase" alt=""> &nbsp;
+  <img src="https://skillicons.dev/icons?i=postgres" alt=""> &nbsp;
+  <img src="https://skillicons.dev/icons?i=vercel" alt=""> &nbsp;
+  </br>
 </div>
 
-> **Ethos** - Sistema de Avaliação Atitudinal Formativa </br>
-> **Disciplina:** Desenvolvimento Web </br>
-> **Instituição:** IFNMG (Instituto Federal do Norte de Minas Gerais)
+## Sobre o projeto
 
----
+O **Ethos** é uma aplicação web para consulta e acompanhamento formativo da avaliação atitudinal de estudantes. O foco é o desenvolvimento socioemocional, sem notas numéricas ou percentuais de frequência.
 
-## 1. Descrição do Sistema e Escopo da Equipe
+O modelo conceitual prevê cinco dimensões: Responsabilidade, Colaboração, Autonomia, Participação e Respeito e Convivência, além de três níveis qualitativos: `DESTAQUE`, `EM_DESENVOLVIMENTO` e `PRECISA_DE_APOIO`. Nesta etapa, a interface implementada apresenta a listagem e os detalhes dos estudantes, em modo somente leitura.
 
-O **Ethos** é uma plataforma web para acompanhamento e registro da **avaliação atitudinal** no ambiente escolar, concebida sob uma perspectiva estritamente **formativa, diagnóstica e emancipatória**.
+### Desenvolvedores
 
-### Visão e Escopo de Domínio
+| Foto | Nome | Github |
+| --- | --- | --- |
+| <img src="https://github.com/flaviorss.png" width="60px;"/><br /> | Flávio Santos | https://github.com/flaviorss |
+| <img src="https://github.com/natansantoz.png" width="60px;"/><br /> | Natã Teixeira | https://github.com/natansantoz |
+| <img src="https://github.com/MarcosMMarques.png" width="60px;"/><br /> | Marcos Marques | https://github.com/MarcosMMarques |
+| <img src="https://github.com/pedro-diaspgd.png" width="60px;"/><br /> | Pedro Gabriel | https://github.com/pedro-diaspgd |
 
-1. **Isolamento entre Atitude e Desempenho Acadêmico:** No Ethos, notas numéricas e percentuais de frequência foram **completamente eliminados** do modelo. Entendemos que a conduta do estudante não deve ser mercantilizada por pontos nem confundida com faltas regimentadas em diário, assegurando que o desenvolvimento socioemocional receba atenção própria e qualificada.
-2. **Dimensões Formativas:** O sistema avalia cinco dimensões atitudinais essenciais (_Responsabilidade_, _Colaboração_, _Autonomia_, _Participação_ e _Respeito e Convivência_), utilizando três níveis fixos de observação qualitativa:
-   - `DESTAQUE` (comportamento exemplar que inspira a turma);
-   - `EM_DESENVOLVIMENTO` (atitude em processo de consolidação);
-   - `PRECISA_DE_APOIO` (demanda intervenção pedagógica orientada).
-3. **Núcleo de Relações Acadêmicas:** Cada registro de avaliação atitudinal conecta o quarteto fundamental **Turma**, **Aluno**, **Professor** e **Categoria**, contextualizado pela **Oferta** da disciplina em um bimestre específico (período letivo de 1 a 4).
-4. **Cultura de Devolutiva e Diálogo Protegido:** O estudante participa ativamente por meio de ciclos de autoavaliação e pode anexar um parecer contextual ao registro recebido. O parecer é **somente leitura** por definição (sem réplicas ou chats), servindo como registro de escuta pedagógica sem gerar atritos dialógicos na plataforma.
+## Stack e Requisitos
 
----
+- Node.js e npm
+- Next.js 16, React 19 e TypeScript
+- Tailwind CSS 4
+- Supabase (PostgreSQL, Supabase CLI. Docker Desktop e clientes SSR)
 
-## 2. Integrantes da Equipe
+As versões efetivamente declaradas pelo projeto estão em `package.json` e `package-lock.json`. O projeto foi desenvolvido/verificado com Node.js 22 e usa TypeScript 5.6.0.
 
-- **Marcos Marques**
-- **Natã Teixeira**
-- **Flavio Rodrigo**
-- **Pedro Gabriel**
+## Executar localmente
 
----
-
-## 3. Instruções de Execução
-
-### Pré-requisitos
-
-- **Node.js:** `>= 20.x` (desenvolvido e testado na versão LTS `v22.x`)
-- **npm:** `>= 10.x`
-
-### Passo a Passo
+Clone o repositório e instale as dependências:
 
 ```bash
-# 1. Clone o repositório e entre na pasta do projeto
 git clone https://github.com/MarcosMMarques/Avaliacao-Atitudinal-Web.git
 cd Avaliacao-Atitudinal-Web
-
-# 2. Instale as dependências
 npm install
+```
 
-# 3. Valide a tipagem TypeScript
-npm run typecheck
+Crie `.env.local` a partir do exemplo e substitua os valores de demonstração pelos valores do projeto Supabase:
 
-# 4. Inicie o servidor de desenvolvimento
+```bash
+cp .env.example .env.local
+```
+
+No PowerShell do Windows, use:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+O arquivo deve conter:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sua-chave-publica
+```
+
+Inicie o Supabase local, aplique as migrações, carregue os dados de demonstração e execute a aplicação:
+
+```bash
+npx supabase start
+npx supabase db reset
 npm run dev
 ```
 
-Acesse a interface no navegador:
+O Studio local costuma ficar disponível em [http://localhost:54323](http://localhost:54323) e a aplicação fica em [http://localhost:3000](http://localhost:3000).
 
-- **Lista de estudantes:** [http://localhost:3000/students](http://localhost:3000/students)
-- **Página Inicial:** [http://localhost:3000](http://localhost:3000) (redireciona para a lista)
-- **Detalhes de um estudante:** [http://localhost:3000/students/1b4e28ba-2fa1-41d2-883f-09a761bde301](http://localhost:3000/students/1b4e28ba-2fa1-41d2-883f-09a761bde301)
+`db reset` recria o banco local, aplica as migrações e executa o seed configurado. Ele apaga os dados locais anteriores. Não confunda esse comando com a aplicação de migrações no projeto remoto.
 
----
+### Atualizar os tipos do banco
 
-## 4. Árvore de Arquivos Produzidos
+Com a stack local iniciada e o schema atualizado, gere os tipos e valide o TypeScript:
+
+```bash
+npm run types
+npm run typecheck
+```
+
+## Banco de dados
+
+O DER completo do domínio está em `docs/diagrams/der.*` e seu DDL de referência está em `docs/database/der.sql`. Para o recorte do Capítulo 8, a migração versionada em `supabase/migrations/` cria somente `public.students`, as demais entidades do DER completo ainda não fazem parte do schema aplicado nessa etapa.
+
+A tabela `students` contém `id`, `user_id`, `class_group_id`, `name`, `email`, `registration`, `class_name`, `class_series`, `status`, `alert_level`, `active`, `created_at` e `updated_at`.
+
+- UUIDs identificam estudante, usuário e turma; `id` é gerado por `gen_random_uuid()` quando não informado.
+- `registration` é única para impedir matrículas duplicadas. `email` também é único.
+- Restrições `CHECK` limitam `class_series`, `status` e `alert_level` aos valores previstos pelo domínio.
+- `created_at` e `updated_at` guardam timestamps com fuso horário.
+- `user_id` e `class_group_id` são UUIDs sem tabelas relacionadas nesta etapa simplificada.
+- `pgcrypto` é habilitada explicitamente pela migração.
+
+### Aplicar migrações no Supabase remoto
+
+Autentique e vincule a CLI ao projeto remoto uma vez. A CLI v3 usa a stack local como alvo padrão, por isso o comando remoto é explícito:
+
+```bash
+npx supabase login
+npx supabase link --project-ref SEU_PROJECT_REF
+npx supabase db push --remote
+```
+
+O `db push` aplica migrações, mas não executa `supabase/seed.sql` no remoto. Para dados demonstrativos remotos, confira primeiro se a tabela está vazia e execute o seed pelo SQL Editor do projeto Supabase. Evite executar o seed repetidamente, pois os IDs e matrículas são únicos.
+
+## Deploy na Vercel
+
+O deploy deve usar o projeto Supabase **remoto**, não a stack local.
+
+1. Importe na Vercel o repositório GitHub conectado ao projeto.
+2. Confirme Next.js como framework e a raiz do repositório como Root Directory.
+3. Configure `master` como Production Branch se essa for a branch de produção do repositório conectado.
+4. Cadastre `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` nos ambientes Production, Preview e Development.
+5. Faça o deploy e acompanhe o build. A Vercel detecta Next.js automaticamente. O comando de build deste projeto é `npm run build`.
+6. Teste a lista, os detalhes de um estudante, o retorno à lista, o estado de não encontrado e o tratamento de erro.
+
+**URL pública da aplicação:** https://ethos-orpin-zeta.vercel.app/
+
+## Funcionalidades e arquitetura atual
+
+- `/` redireciona para `/students`.
+- `/students` consulta a tabela no servidor, exibe nome, matrícula e status e mostra estado vazio quando não há registros.
+- `/students/[studentId]` consulta e apresenta os detalhes do estudante; um ID válido sem correspondência exibe o estado de não encontrado.
+- Os componentes `loading.tsx` e `error.tsx` apresentam estados de carregamento e falha. O erro específico dos detalhes também permite voltar à lista.
+- `listStudents` e `getStudent` acessam o Supabase pelo cliente de servidor e convertem colunas `snake_case` para o tipo de domínio `Student`.
+- `src/lib/data/students.ts` mantém os dados mock originais como referência; a camada ativa de leitura é `src/lib/data/index.ts`.
+
+## Diagramas e modelagem
+
+O diagrama de classes representa o domínio sem depender do banco. O DER completo representa entidades e relacionamentos planejados. Ambos estão disponíveis como fontes PlantUML/Mermaid e imagens exportadas no repositório.
+
+![Diagrama de classes do Ethos](./public/uml.png)
+
+![Diagrama entidade-relacionamento do Ethos](./public/der.png)
+
+Decisões do modelo completo:
+
+- `Usuario` concentra dados comuns; `Aluno`, `Professor`, `Coordenador` e `Responsavel` especializam esse cadastro.
+- `Oferta` conecta turma, disciplina e professor em um período letivo.
+- `AvaliacaoAtitudinal` registra observações qualitativas por estudante, professor, turma e categoria.
+- `ParecerEstudante` é uma devolutiva somente leitura, sem chat ou réplica.
+- Notas e frequência percentual foram excluídas para manter o foco atitudinal.
+
+## Interface e acessibilidade
+
+Os tokens visuais ficam em `src/app/globals.css` e o utilitário `cn()` em `src/lib/utils/cn.ts`. A paleta usa laranja Ethos (`#DC9750`), laranja escuro (`#8A5524`), laranja suave (`#FFF8F1`), fundo branco-gelo (`#FAFAF9`), branco (`#FFFFFF`), texto azul-marinho (`#0F172A`) e texto secundário cinza (`#64748B`). Ações e estados também têm rótulos textuais; a cor não é o único indicador.
+
+A interface usa Arial/Helvetica, tokens tipográficos, escalas de espaçamento e raios definidos no CSS. Os breakpoints Tailwind são `sm` (640 px), `md` (768 px) e `lg` (1024 px); 375 px, 768 px e 1280 px são larguras de referência para revisão responsiva.
+
+A interface mantém um único tema claro. Essa escolha é compatível com o fluxo atual de consulta e é justificada pelo escopo reduzido do produto e o contraste da paleta deve ser preservado. A implementação atual não inclui autenticação, formulários de escrita ou alternância de tema.
+
+## Limitações conhecidas
+
+- Os 15 estudantes do seed são fictícios e servem apenas para demonstração.
+- Não há autenticação nem políticas RLS neste marco, não use dados pessoais ou sensíveis.
+- A aplicação oferece somente operações de leitura: não cria, edita nem exclui registros.
+- O schema aplicado nesta etapa inclui apenas `students`, embora o DER documente o domínio completo.
+- CTema alternável e autenticação ainda não estão implementados.
+
+## Estrutura de arquivos
 
 ```text
 .
-├── docs/
-│   ├── requirements/
-│   │   ├── Avaliação Atitudinal_ Modelo de Domínio e Interface Mock.pdf # Especificação de requisitos e critérios de aceite
-│   │   └── Avaliação Atitudinal_ Componentes, Banco e Visualização.pdf # Componentes, banco de dados e visualização
-│   ├── diagrams/
-│   │   ├── uml.puml                     # Fonte PlantUML do diagrama de classes
-│   │   ├── uml.mmd                      # Fonte Mermaid do diagrama de classes
-│   │   ├── uml.svg                       # Exportação vetorial do diagrama de classes
-│   │   ├── der.puml                      # Fonte PlantUML do diagrama entidade-relacionamento
-│   │   └── der.svg                       # Exportação vetorial do DER
-│   └── database/
-│       └── der.sql                       # Script DDL PostgreSQL
-├── README.md                          # Este documento: visão de domínio, instruções, justificativas de modelagem e limitações
-├── package.json                       # Configuração de dependências (Next.js 15, React 19, Tailwind CSS 4, TypeScript) e scripts operacionais
-├── package-lock.json                  # Travamento exato das versões de pacotes e subdependências instaladas
-├── postcss.config.mjs                 # Integração do Tailwind CSS 4 ao PostCSS
-├── tsconfig.json                      # Configuração estrita do TypeScript (strict, noImplicitAny, isolatedModules, alias @/*)
-├── tsconfig.tsbuildinfo               # Cache incremental de build do compilador TypeScript
-├── public/
-│   ├── uml.png                        # Cópia estática do Diagrama de Classes para consumo e renderização web
-│   ├── uml.svg                        # Versão SVG estática do Diagrama de Classes
-│   └── der.png                        # Cópia estática do Diagrama Entidade-Relacionamento para consumo web
-└── src/
-    ├── types/
-    │   └── domain.ts                  # Artefato 3: Tipos TypeScript do domínio, uniões de literais, type guards e ActionResult<T>
-    ├── lib/
-    │   ├── data/
-    │   │   ├── students.ts            # Artefato 4: Array readonly MOCK_STUDENTS com 15 estudantes fictícios e aderentes à LGPD
-    │   │   └── index.ts               # Artefato 5: Funções assíncronas listStudents e getStudent com latência simulada (500-1000ms)
-    │   └── utils/
-    │       └── cn.ts                  # Combina classes e remove conflitos de utilitários Tailwind
-    ├── components/
-    │   └── students/
-    │       └── student-row.tsx        # Artefato 6: Linha acessível da tabela de estudantes
-    └── app/
-        ├── layout.tsx                 # Root layout com fontes, metadados e CSS global
-        ├── globals.css                # Tailwind CSS 4 e tokens de design do Ethos
-        ├── icon.jpg                   # Ícone da aplicação detectado automaticamente pelo Next.js
-        ├── page.tsx                   # Redireciona a página inicial para /students
-        ├── not-found.tsx              # Página 404 global personalizada
-        └── students/
-            ├── layout.tsx             # Cabeçalho compartilhado com a logo do Ethos
-            ├── loading.tsx             # Estado de carregamento da área de estudantes
-            ├── error.tsx               # Limite de erro com opção para tentar novamente
-            ├── page.tsx               # Artefato 7: Listagem de estudantes com gestão dos estados de UX
-            └── [studentId]/
-                ├── layout.tsx         # Layout dos detalhes com link para voltar à lista
-                ├── page.tsx           # Detalhes do estudante
-                └── not-found.tsx      # Estado para identificador de estudante inexistente
+├── docs/requirements/Avaliação Atitudinal_ Modelo de Domínio e Interface Mock.pdf # Enunciado do primeiro marco
+├── docs/requirements/Avaliação Atitudinal_ Componentes, Banco e Visualização.pdf # Enunciado do Marco 2
+├── docs/diagrams/uml.puml              # Fonte PlantUML do diagrama de classes
+├── docs/diagrams/uml.mmd               # Fonte Mermaid do diagrama de classes
+├── docs/diagrams/uml.svg               # Diagrama de classes exportado em SVG
+├── docs/diagrams/der.puml              # Fonte PlantUML do DER
+├── docs/diagrams/der.svg               # DER exportado em SVG
+├── docs/database/der.sql               # DDL de referência para o DER completo
+├── public/uml.png                      # Diagrama de classes em PNG
+├── public/uml.svg                      # Diagrama de classes em SVG para a aplicação
+├── public/der.png                      # DER em PNG
+├── src/app/layout.tsx                  # Layout raiz e metadados
+├── src/app/page.tsx                    # Redireciona a raiz para /students
+├── src/app/not-found.tsx               # Página 404 global
+├── src/app/globals.css                 # Tailwind CSS e tokens visuais
+├── src/app/icon.jpg                    # Ícone da aplicação
+├── src/app/students/layout.tsx         # Cabeçalho compartilhado da área de estudantes
+├── src/app/students/page.tsx           # Listagem Server Component
+├── src/app/students/loading.tsx        # Estado de carregamento da listagem
+├── src/app/students/error.tsx          # Limite de erro da área de estudantes
+├── src/app/students/[studentId]/layout.tsx # Navegação de retorno nos detalhes
+├── src/app/students/[studentId]/page.tsx   # Detalhes Server Component
+├── src/app/students/[studentId]/not-found.tsx # Estado para estudante inexistente
+├── src/app/students/[studentId]/error.tsx # Erro dos detalhes com link de retorno
+├── src/components/students/student-row.tsx # Linha acessível da tabela
+├── src/lib/data/index.ts               # Consultas Supabase listStudents/getStudent
+├── src/lib/data/student-mapper.ts      # Mapeia colunas do banco para Student
+├── src/lib/data/students.ts            # Mock original mantido como referência
+├── src/lib/supabase/client.ts          # Cliente Supabase para Client Components
+├── src/lib/supabase/server.ts          # Cliente Supabase para o servidor
+├── src/lib/supabase/env.ts             # Leitura/validação das variáveis públicas
+├── src/lib/utils/cn.ts                 # Combinação de classes Tailwind
+├── src/types/domain.ts                 # Tipos e regras do domínio
+├── src/types/database.types.ts         # Tipos gerados do schema Supabase
+├── supabase/config.jsonc               # Configuração local da Supabase CLI
+├── supabase/migrations/20261211231624_initial_schema.sql # Migração inicial PostgreSQL
+├── supabase/seed.sql                   # Seed com 15 estudantes fictícios
+├── .env.example                        # Nomes de variáveis e valores de exemplo
+├── .gitignore                           # Arquivos locais e segredos ignorados pelo Git
+├── package.json                        # Dependências e scripts npm
+├── package-lock.json                    # Versões travadas das dependências
+├── postcss.config.mjs                   # Configuração do Tailwind CSS via PostCSS
+├── tsconfig.json                        # Configuração do compilador TypeScript
+└── README.md                           # Documentação do projeto
 ```
-
----
-
-## 5. Justificativas das Decisões de Modelagem por Artefato
-
-### Artefato 1 — Diagrama de Classes (`public/uml.png`; fontes em `docs/diagrams/`)
-
-O diagrama de classes modela a semântica do domínio puro de forma agnóstica a bancos de dados ou frameworks.
-
-- **Herança em `Usuario`:** As entidades `Aluno` (`Student`), `Professor`, `Coordenador` e `Responsavel` derivam da superclasse `Usuario`, centralizando credenciais (`senha`), e-mail, nome e indicador de conta ativa (`ativo`).
-- **`Professor` e `Coordenador` sem atributos adicionais:** Não possuem campos próprios na modelagem de domínio porque seus papéis são puramente relacionais (o professor atua através de suas `Ofertas` e `Avaliações`; o coordenador atua administrando `Categorias` e planos de intervenção). Evitou-se atributos vazios ou artificiais.
-- **Remoção de Frequência e Notas:** Por determinação da equipe, o modelo exclui qualquer atributo de média acadêmica ou falta percentual, mantendo o foco exclusivo na evolução atitudinal.
-- **Núcleo Acadêmico e Entidade `Oferta`:**
-  - `Turma 1 ── 1..* Aluno`: Uma turma congrega um ou mais alunos; cada aluno pertence obrigatoriamente a uma turma ativa.
-  - `Turma 1 ── 1..* Oferta`, `Disciplina 1 ── 1..* Oferta` e `Professor 1 ── 1..* Oferta`: Uma turma tem ofertas de disciplinas ministradas por professores. A entidade `Oferta` atua como agregador do encontro pedagógico.
-  - O atributo `periodoLetivo` de `Oferta` é um inteiro restrito de 1 a 4, representando os quatro bimestres do ano letivo.
-  - O atributo `serie` de `Turma` é restrito à enumeração `A`, `B`, `C` ou `D`.
-- **Relações de `AvaliacaoAtitudinal`:**
-  - Conecta `Turma (1)`, `Aluno (1)`, `Professor (1)` e `Categoria (1)` para cada avaliação (`0..*`), registrando a observação pontual.
-- **`ParecerEstudante` Somente Leitura:** Possui relação `1 ── 0..1` com `AvaliacaoAtitudinal`. O parecer não possui flags como `somenteLeitura` ou `permitirEdicao`, pois por definição de domínio ele é estático e visa apenas o acolhimento da percepção discente, impedindo debates na plataforma.
-
-![Diagrama de Classes do Ethos](./public/uml.png)
-
----
-
-### Artefato 2 — Diagrama Entidade-Relacionamento (`public/der.png`)
-
-O DER e o arquivo `docs/database/der.sql` formalizam a estrutura relacional no PostgreSQL.
-
-- **Chaves Primárias UUID v4 (`gen_random_uuid()`):** Garante identificadores universais não sequenciais, prevenindo ataques de enumeração em URLs públicas e facilitando futuras sincronizações distribuídas.
-- **Auditoria Temporal (`created_at`, `updated_at`):** Todas as tabelas contêm registro de data/hora com fuso horário (`TIMESTAMPTZ`), garantindo rastreabilidade histórica.
-- **Mapeamento de Herança via Tabelas Especializadas:** A tabela `usuarios` armazena os dados comuns, enquanto `alunos`, `professores`, `coordenadores` e `responsaveis` mantêm uma chave estrangeira 1:1 única (`usuario_id UUID UNIQUE NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE`).
-- **Restrições de Domínio e Integridade:**
-  - `CHECK (serie IN ('A', 'B', 'C', 'D'))` na tabela `turmas`.
-  - `CHECK (periodo_letivo BETWEEN 1 AND 4)` na tabela `ofertas`.
-  - `CHECK (tipo_observacao IN ('DESTAQUE', 'EM_DESENVOLVIMENTO', 'PRECISA_DE_APOIO'))` nas avaliações.
-  - Unicidade em `matricula`, `email` institucional e `codigo` de disciplina.
-  - Composição com integridade referencial: deleção de uma avaliação remove automaticamente seu parecer associado (`ON DELETE CASCADE`).
-- **Indexação Estratégica:** Índices criados para consultas de alta frequência, como `(aluno_id, data_avaliacao)` e `turma_id`.
-
-![Diagrama Entidade-Relacionamento do Ethos](./public/der.png)
-
----
-
-### Artefato 3 — Tipos de Domínio (`src/types/domain.ts`)
-
-- **Uso Estrito de `type` e Uniões de Literais:** Abandonou-se `enum` do TypeScript em favor de uniões de literais de string (`StudentStatus`, `ClassSeries`, `AttitudeScore`, `AlertLevel`, `AcademicPeriod`), gerando código JavaScript final limpo (zero overhead) e interoperabilidade com JSON.
-- **Imutabilidade e Tipagem de Datas:** Todas as propriedades são marcadas com `readonly` para coibir mutações acidentais. Datas trafegam tipadas como `ISODateTimeString`, garantindo formatação ISO 8601 explícita.
-- **Contrato `ActionResult<T>`:** Padrão de resultado discriminado por booleano (`ok: true` com `data: T` vs. `ok: false` com `error: string` e `fieldErrors?: Record<string, string[]>`), que servirá de alicerce para as futuras Server Actions sem uso descontrolado de `try/catch`.
-- **Ausência de `any` e Type Guards:** O código não possui nenhuma ocorrência de `any`, disponibilizando type guards utilitários (`isStudentStatus`, `isClassSeries`, `isAttitudeScore`) validados sobre `unknown`.
-
----
-
-### Artefato 4 — Camada Mock de Dados (`src/lib/data/students.ts`)
-
-- **Conjunto Representativo (`MOCK_STUDENTS`):** Contém 15 registros de estudantes com dados verossímeis e variados.
-- **Conformidade com a LGPD:** Todos os nomes, matrículas e e-mails (`@exemplo.edu.br`) são fictícios e gerados para teste.
-- **Cobertura de Casos de Borda:** Inclui estudantes em todos os status operacionais (`active`, `in_monitoring`, `transferred`, `inactive`) e com diferentes níveis de alerta formativo (`NORMAL`, `ATENCAO`, `PRIORITARIO`), permitindo validar os selos visuais em todas as suas variações.
-
----
-
-### Artefato 5 — Camada de Consultas e Latência (`src/lib/data/index.ts`)
-
-- **Simulação de Latência (`500ms` a `1000ms`):** A função utilitária `simulateNetworkDelay()` introduz uma espera assíncrona deliberada, permitindo testar e verificar visualmente o comportamento da interface durante o carregamento de dados em rede.
-- **Isolamento de Dados via Deep Clone:** As funções `listStudents()` e `getStudent(id)` nunca retornam a referência interna de `MOCK_STUDENTS`. Elas realizam clonagem rasa/profunda a cada chamada (`map(s => ({ ...s }))`), garantindo que alterações no estado de tela não corrompam a fonte simulada.
-- **Tratamento de IDs Inexistentes:** A função `getStudent` retorna explicitamente `Promise<Student | null>`, forçando os consumidores a tratarem a ausência do registro.
-
----
-
-### Artefato 6 — Linha da tabela de estudantes (`src/components/students/student-row.tsx`)
-
-- **Componente de apresentação:** `StudentRow` recebe os dados do estudante por props e não realiza consultas nem mantém estado.
-- **Tabela acessível:** A linha usa `<tr>`, cabeçalhos de linha e uma indicação textual do status; nome, matrícula e status ficam alinhados com os cabeçalhos da tabela.
-- **Navegação:** O nome do estudante leva à respectiva página de detalhes.
-
----
-
-### Artefato 7 — Página `StudentsPage` (`src/app/students/page.tsx`)
-
-- **Quatro Estados de UX Claros e Acessíveis:**
-  1. **Carregamento:** Indicador visual animado com `role="status"` e `aria-live="polite"`.
-  2. **Erro:** Painel de erro descritivo com `role="alert"`, `aria-live="assertive"` e botão para nova tentativa sem recarregar a página.
-  3. **Vazio:** Estado amigável para quando o retorno da consulta não tiver registros.
-  4. **Sucesso:** Tabela responsiva com nome, matrícula e status, usando `<table>`, `<thead>`, `<tbody>` e linhas `<StudentRow />`.
-- **Prevenção de Race Conditions:** O `useEffect` gerencia o ciclo de vida da requisição utilizando a flag booleana `cancelled`, descartando atualizações de estado caso o componente seja desmontado antes do término da Promise.
-
----
-
-## 6. Decisões de Design da Interface
-
-As decisões visuais são centralizadas em `src/app/globals.css`, nos tokens Tailwind do namespace `@theme inline`. Os componentes usam esses tokens para manter cores, tipografia, espaçamento e formas consistentes.
-
-### Paleta e contraste
-
-- **Laranja Ethos (`#DC9750`):** cor de identidade para detalhes, bordas e ações principais.
-- **Laranja escuro (`#8A5524`):** usado em texto de destaque, foco e estado hover das ações.
-- **Laranja suave (`#FFF8F1`):** fundo de cabeçalhos e áreas de destaque discretas.
-- **Fundo e superfícies:** branco gelo (`#FAFAF9`) para a página e branco (`#FFFFFF`) para cabeçalhos, tabelas e painéis.
-- **Texto:** azul-marinho (`#0F172A`) para conteúdo principal e cinza (`#64748B`) para informações secundárias.
-- **Status:** verde para ativo, laranja para monitoramento, azul para transferido e cinza para inativo. Cada status também aparece por escrito, para que a cor não seja o único indicador.
-- **Contraste das ações:** texto escuro (`#0F172A`) sobre o laranja Ethos (`#DC9750`) tem contraste de aproximadamente **7,30:1**. No hover, o fundo passa ao laranja escuro e o texto branco tem contraste de aproximadamente **6,17:1**.
-
-### Tipografia, espaçamento e formas
-
-- **Fonte:** Arial com Helvetica como alternativa, definida pelo token `font-ethos`.
-- **Escala tipográfica:** tokens `text-ethos-3xs` a `text-ethos-title`, cobrindo rótulos pequenos, texto de interface e títulos.
-- **Espaçamento:** escala `spacing-ethos-*` usada em margens, preenchimentos e intervalos entre elementos.
-- **Bordas:** raios `rounded-ethos-sm`, `rounded-ethos-md`, `rounded-ethos-lg` e `rounded-ethos-pill` distinguem controles, painéis e etiquetas de status.
-- **Largura de conteúdo:** a área geral usa até `70rem`; detalhes de estudante, até `47.5rem`. A tabela fica compacta e usa layout fixo em telas pequenas; a partir de `sm`, preserva uma largura mínima de `35rem` dentro de uma área com rolagem horizontal.
-
-### Tema
-
-A interface mantém **um único tema claro**, sem alternância claro/escuro. O escopo atual é uma consulta direta à lista e aos detalhes de estudantes, um controle de tema não acrescentaria uma função necessária a esse fluxo e aumentaria a complexidade visual e de manutenção. A escolha mantém os dados com apresentação consistente e combina com a identidade clara do Ethos. O contraste das ações e dos textos é definido pelos pares de cores acima.
-
-### Responsividade
-
-O layout ajusta margens e espaçamentos em `sm` (**640px**), `md` (**768px**) e `lg` (**1024px**). A tabela reduz fonte e preenchimento e usa colunas fixas em telas pequenas; a partir de `sm`, amplia o espaçamento e permite rolagem horizontal caso necessário. Os detalhes do estudante passam de uma coluna para duas em `sm` e para três em `lg`. As larguras de **375px, 768px e 1280px** são referências para validação visual; esta seção documenta as regras atuais, não registra que essa validação foi executada.
