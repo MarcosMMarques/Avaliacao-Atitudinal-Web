@@ -61,6 +61,7 @@ O arquivo deve conter:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sua-chave-publica
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 Inicie o Supabase local, aplique as migrações, carregue os dados de demonstração e execute a aplicação:
@@ -116,15 +117,20 @@ O deploy deve usar o projeto Supabase **remoto**, não a stack local.
 1. Importe na Vercel o repositório GitHub conectado ao projeto.
 2. Confirme Next.js como framework e a raiz do repositório como Root Directory.
 3. Configure `master` como Production Branch se essa for a branch de produção do repositório conectado.
-4. Cadastre `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` nos ambientes Production, Preview e Development.
+4. Cadastre `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `NEXT_PUBLIC_SITE_URL` nos ambientes Production, Preview e Development.
 5. Faça o deploy e acompanhe o build. A Vercel detecta Next.js automaticamente. O comando de build deste projeto é `npm run build`.
 6. Teste a lista, os detalhes de um estudante, o retorno à lista, o estado de não encontrado e o tratamento de erro.
 
-**URL pública da aplicação:** https://ethos-orpin-zeta.vercel.app/
+**URL pública da aplicação:** https://ethos-gray-six.vercel.app/
 
 ## Funcionalidades e arquitetura atual
 
 - `/` redireciona para `/students`.
+- `/sign-in` inicia a autenticação com Google por meio do Supabase Auth.
+- `/auth/callback` troca o código PKCE por uma sessão armazenada em cookies.
+- O proxy renova a sessão e redireciona acessos não autenticados a `/students` para `/sign-in`.
+- O layout protegido e as Server Actions validam novamente a sessão no servidor.
+- O botão `Sair` encerra a sessão e retorna à tela de login.
 - `/students` consulta a tabela no servidor, exibe nome, matrícula e status e mostra estado vazio quando não há registros.
 - `/students/new` valida e cadastra um estudante.
 - `/students/[studentId]` consulta e apresenta os detalhes do estudante; um ID válido sem correspondência exibe o estado de não encontrado.
@@ -156,15 +162,15 @@ Os tokens visuais ficam em `src/app/globals.css` e o utilitário `cn()` em `src/
 
 A interface usa Arial/Helvetica, tokens tipográficos, escalas de espaçamento e raios definidos no CSS. Os breakpoints Tailwind são `sm` (640 px), `md` (768 px) e `lg` (1024 px); 375 px, 768 px e 1280 px são larguras de referência para revisão responsiva.
 
-A interface mantém um único tema claro. Essa escolha é compatível com o escopo atual do produto e o contraste da paleta deve ser preservado. A implementação atual não inclui autenticação ou alternância de tema.
+A interface mantém um único tema claro. Essa escolha é compatível com o escopo atual do produto e o contraste da paleta deve ser preservado.
 
 ## Limitações conhecidas
 
 - Os 15 estudantes do seed são fictícios e servem apenas para demonstração.
-- Não há autenticação nem políticas RLS neste marco, não use dados pessoais ou sensíveis.
-- O CRUD não possui autenticação ou autorização; mantenha-o restrito a ambientes de demonstração até que essas camadas sejam implementadas.
+- A autenticação controla apenas o acesso ao sistema; não existem papéis ou níveis de permissão entre os usuários autenticados.
+- A política RLS permite que qualquer usuário autenticado gerencie todos os estudantes.
 - O schema aplicado nesta etapa inclui apenas `students`, embora o DER documente o domínio completo.
-- CTema alternável e autenticação ainda não estão implementados.
+- Tema alternável ainda não está implementado.
 
 ## Estrutura de arquivos
 
@@ -186,17 +192,11 @@ A interface mantém um único tema claro. Essa escolha é compatível com o esco
 ├── src/app/not-found.tsx               # Página 404 global
 ├── src/app/globals.css                 # Tailwind CSS e tokens visuais
 ├── src/app/icon.jpg                    # Ícone da aplicação
-├── src/app/students/layout.tsx         # Cabeçalho compartilhado da área de estudantes
-├── src/app/students/page.tsx           # Listagem Server Component
-├── src/app/students/actions.ts          # Server Actions de criação, edição e exclusão
-├── src/app/students/new/page.tsx        # Formulário de cadastro
-├── src/app/students/loading.tsx        # Estado de carregamento da listagem
-├── src/app/students/error.tsx          # Limite de erro da área de estudantes
-├── src/app/students/[studentId]/layout.tsx # Navegação de retorno nos detalhes
-├── src/app/students/[studentId]/page.tsx   # Detalhes Server Component
-├── src/app/students/[studentId]/edit/page.tsx # Formulário de edição
-├── src/app/students/[studentId]/not-found.tsx # Estado para estudante inexistente
-├── src/app/students/[studentId]/error.tsx # Erro dos detalhes com link de retorno
+├── src/app/(public)/sign-in/page.tsx   # Tela pública de autenticação com Google
+├── src/app/(protected)/layout.tsx      # Segunda validação da sessão no servidor
+├── src/app/(protected)/students/       # CRUD protegido de estudantes
+├── src/app/auth/callback/route.ts      # Troca do código PKCE pela sessão
+├── src/components/auth/                # Controles de entrada e saída
 ├── src/components/students/student-row.tsx # Linha acessível da tabela
 ├── src/components/students/student-form.tsx # Formulário compartilhado de criação/edição
 ├── src/components/students/delete-student-form.tsx # Exclusão com confirmação
@@ -204,14 +204,18 @@ A interface mantém um único tema claro. Essa escolha é compatível com o esco
 ├── src/lib/validation/student.ts       # Normalização e validação dos formulários
 ├── src/lib/data/student-mapper.ts      # Mapeia colunas do banco para Student
 ├── src/lib/data/students.ts            # Mock original mantido como referência
+├── src/lib/actions/auth.ts             # Server Actions de autenticação
+├── src/lib/auth.ts                     # Validação reutilizável da sessão
 ├── src/lib/supabase/client.ts          # Cliente Supabase para Client Components
 ├── src/lib/supabase/server.ts          # Cliente Supabase para o servidor
+├── src/lib/supabase/proxy.ts           # Renovação e proteção da sessão
 ├── src/lib/supabase/env.ts             # Leitura/validação das variáveis públicas
 ├── src/lib/utils/cn.ts                 # Combinação de classes Tailwind
 ├── src/types/domain.ts                 # Tipos e regras do domínio
 ├── src/types/database.types.ts         # Tipos gerados do schema Supabase
 ├── supabase/config.jsonc               # Configuração local da Supabase CLI
 ├── supabase/migrations/20261211231624_initial_schema.sql # Migração inicial PostgreSQL
+├── supabase/migrations/20261217000000_authenticated_students_access.sql # Acesso autenticado ao CRUD
 ├── supabase/seed.sql                   # Seed com 15 estudantes fictícios
 ├── .env.example                        # Nomes de variáveis e valores de exemplo
 ├── .gitignore                           # Arquivos locais e segredos ignorados pelo Git
@@ -219,5 +223,6 @@ A interface mantém um único tema claro. Essa escolha é compatível com o esco
 ├── package-lock.json                    # Versões travadas das dependências
 ├── postcss.config.mjs                   # Configuração do Tailwind CSS via PostCSS
 ├── tsconfig.json                        # Configuração do compilador TypeScript
+├── src/proxy.ts                         # Proxy do Next.js 16
 └── README.md                           # Documentação do projeto
 ```
