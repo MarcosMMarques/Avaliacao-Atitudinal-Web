@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import Link from "next/link";
 import { StudentRow } from "../../components/students/student-row";
 import { listStudents } from "../../lib/data";
 
@@ -10,10 +11,11 @@ export default async function StudentsPage(): Promise<ReactElement> {
       aria-label="Página de listagem de estudantes do sistema Ethos"
       className="mx-auto max-w-ethos px-ethos-4 py-ethos-6 font-ethos text-ethos-ink sm:px-ethos-5 sm:py-ethos-8 md:px-ethos-6 lg:px-ethos-8"
     >
-      <header className="mb-ethos-6 border-l-4 border-ethos-orange pl-ethos-4">
-        <h1 className="mb-ethos-2 text-ethos-lg font-bold text-ethos-ink sm:text-ethos-title">
-          Estudantes Matriculados
-        </h1>
+      <header className="mb-ethos-6 flex flex-col gap-ethos-4 border-l-4 border-ethos-orange pl-ethos-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-ethos-lg font-bold text-ethos-ink sm:text-ethos-title">Estudantes Matriculados</h1>
+        <Link href="/students/new" className="w-fit rounded-ethos-sm bg-ethos-orange px-ethos-4 py-ethos-2 text-ethos-sm font-semibold text-ethos-ink no-underline hover:bg-ethos-orange-strong hover:text-ethos-surface">
+          Cadastrar estudante
+        </Link>
       </header>
 
       {students.length === 0 ? (
