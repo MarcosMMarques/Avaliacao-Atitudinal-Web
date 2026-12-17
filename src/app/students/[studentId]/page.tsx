@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { DeleteStudentForm } from "../../../components/students/delete-student-form";
 import { cn } from "../../../lib/utils/cn";
 import { getStudent } from "../../../lib/data";
 import type { AlertLevel, StudentStatus } from "../../../types/domain";
+import { deleteStudentAction } from "../actions";
 
 type StudentDetailsPageProps = {
   readonly params: Promise<{ readonly studentId: string }>;
@@ -36,6 +39,7 @@ export default async function StudentDetailsPage({
   if (!student) notFound();
 
   const statusLabel = STATUS_LABELS[student.status];
+  const deleteAction = deleteStudentAction.bind(null, student.id);
 
   return (
     <main className="mx-auto max-w-ethos-details px-ethos-4 py-ethos-6 font-ethos text-ethos-ink sm:px-ethos-5 sm:py-ethos-8 md:px-ethos-6">
@@ -124,6 +128,12 @@ export default async function StudentDetailsPage({
             </dd>
           </div>
         </dl>
+        <footer className="flex flex-wrap items-center gap-ethos-3 border-t border-ethos-line bg-ethos-surface-muted px-ethos-4 py-ethos-4 sm:px-ethos-6">
+          <Link href={`/students/${student.id}/edit`} className="rounded-ethos-sm bg-ethos-orange px-ethos-4 py-ethos-2 text-ethos-sm font-semibold text-ethos-ink no-underline hover:bg-ethos-orange-strong hover:text-ethos-surface">
+            Editar estudante
+          </Link>
+          <DeleteStudentForm action={deleteAction} studentName={student.name} />
+        </footer>
       </article>
     </main>
   );

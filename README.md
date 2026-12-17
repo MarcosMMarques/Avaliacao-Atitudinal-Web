@@ -12,9 +12,9 @@
 
 ## Sobre o projeto
 
-O **Ethos** é uma aplicação web para consulta e acompanhamento formativo da avaliação atitudinal de estudantes. O foco é o desenvolvimento socioemocional, sem notas numéricas ou percentuais de frequência.
+O **Ethos** é uma aplicação web para cadastro, consulta e acompanhamento formativo da avaliação atitudinal de estudantes. O foco é o desenvolvimento socioemocional, sem notas numéricas ou percentuais de frequência.
 
-O modelo conceitual prevê cinco dimensões: Responsabilidade, Colaboração, Autonomia, Participação e Respeito e Convivência, além de três níveis qualitativos: `DESTAQUE`, `EM_DESENVOLVIMENTO` e `PRECISA_DE_APOIO`. Nesta etapa, a interface implementada apresenta a listagem e os detalhes dos estudantes, em modo somente leitura.
+O modelo conceitual prevê cinco dimensões: Responsabilidade, Colaboração, Autonomia, Participação e Respeito e Convivência, além de três níveis qualitativos: `DESTAQUE`, `EM_DESENVOLVIMENTO` e `PRECISA_DE_APOIO`. A interface implementa o CRUD completo de estudantes.
 
 ### Desenvolvedores
 
@@ -126,9 +126,12 @@ O deploy deve usar o projeto Supabase **remoto**, não a stack local.
 
 - `/` redireciona para `/students`.
 - `/students` consulta a tabela no servidor, exibe nome, matrícula e status e mostra estado vazio quando não há registros.
+- `/students/new` valida e cadastra um estudante.
 - `/students/[studentId]` consulta e apresenta os detalhes do estudante; um ID válido sem correspondência exibe o estado de não encontrado.
+- `/students/[studentId]/edit` valida e atualiza um estudante existente.
+- A tela de detalhes permite excluir o cadastro após confirmação explícita.
 - Os componentes `loading.tsx` e `error.tsx` apresentam estados de carregamento e falha. O erro específico dos detalhes também permite voltar à lista.
-- `listStudents` e `getStudent` acessam o Supabase pelo cliente de servidor e convertem colunas `snake_case` para o tipo de domínio `Student`.
+- `listStudents`, `getStudent`, `createStudent`, `updateStudent` e `deleteStudent` acessam o Supabase pelo cliente de servidor. As Server Actions revalidam as rotas afetadas após cada mutação.
 - `src/lib/data/students.ts` mantém os dados mock originais como referência; a camada ativa de leitura é `src/lib/data/index.ts`.
 
 ## Diagramas e modelagem
@@ -153,13 +156,13 @@ Os tokens visuais ficam em `src/app/globals.css` e o utilitário `cn()` em `src/
 
 A interface usa Arial/Helvetica, tokens tipográficos, escalas de espaçamento e raios definidos no CSS. Os breakpoints Tailwind são `sm` (640 px), `md` (768 px) e `lg` (1024 px); 375 px, 768 px e 1280 px são larguras de referência para revisão responsiva.
 
-A interface mantém um único tema claro. Essa escolha é compatível com o fluxo atual de consulta e é justificada pelo escopo reduzido do produto e o contraste da paleta deve ser preservado. A implementação atual não inclui autenticação, formulários de escrita ou alternância de tema.
+A interface mantém um único tema claro. Essa escolha é compatível com o escopo atual do produto e o contraste da paleta deve ser preservado. A implementação atual não inclui autenticação ou alternância de tema.
 
 ## Limitações conhecidas
 
 - Os 15 estudantes do seed são fictícios e servem apenas para demonstração.
 - Não há autenticação nem políticas RLS neste marco, não use dados pessoais ou sensíveis.
-- A aplicação oferece somente operações de leitura: não cria, edita nem exclui registros.
+- O CRUD não possui autenticação ou autorização; mantenha-o restrito a ambientes de demonstração até que essas camadas sejam implementadas.
 - O schema aplicado nesta etapa inclui apenas `students`, embora o DER documente o domínio completo.
 - CTema alternável e autenticação ainda não estão implementados.
 
@@ -185,14 +188,20 @@ A interface mantém um único tema claro. Essa escolha é compatível com o flux
 ├── src/app/icon.jpg                    # Ícone da aplicação
 ├── src/app/students/layout.tsx         # Cabeçalho compartilhado da área de estudantes
 ├── src/app/students/page.tsx           # Listagem Server Component
+├── src/app/students/actions.ts          # Server Actions de criação, edição e exclusão
+├── src/app/students/new/page.tsx        # Formulário de cadastro
 ├── src/app/students/loading.tsx        # Estado de carregamento da listagem
 ├── src/app/students/error.tsx          # Limite de erro da área de estudantes
 ├── src/app/students/[studentId]/layout.tsx # Navegação de retorno nos detalhes
 ├── src/app/students/[studentId]/page.tsx   # Detalhes Server Component
+├── src/app/students/[studentId]/edit/page.tsx # Formulário de edição
 ├── src/app/students/[studentId]/not-found.tsx # Estado para estudante inexistente
 ├── src/app/students/[studentId]/error.tsx # Erro dos detalhes com link de retorno
 ├── src/components/students/student-row.tsx # Linha acessível da tabela
-├── src/lib/data/index.ts               # Consultas Supabase listStudents/getStudent
+├── src/components/students/student-form.tsx # Formulário compartilhado de criação/edição
+├── src/components/students/delete-student-form.tsx # Exclusão com confirmação
+├── src/lib/data/index.ts               # Operações CRUD no Supabase
+├── src/lib/validation/student.ts       # Normalização e validação dos formulários
 ├── src/lib/data/student-mapper.ts      # Mapeia colunas do banco para Student
 ├── src/lib/data/students.ts            # Mock original mantido como referência
 ├── src/lib/supabase/client.ts          # Cliente Supabase para Client Components
