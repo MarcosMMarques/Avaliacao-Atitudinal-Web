@@ -2,12 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createStudent, deleteStudent, StudentDataError, updateStudent } from "../../lib/data";
+import { requireAuthenticatedUser } from "@/lib/auth";
+import { createStudent, deleteStudent, StudentDataError, updateStudent } from "@/lib/data";
 import {
   type StudentActionState,
   validateStudentValues,
   valuesFromFormData,
-} from "../../lib/validation/student";
+} from "@/lib/validation/student";
 
 function mutationError(error: unknown, values: StudentActionState["values"]): StudentActionState {
   if (error instanceof StudentDataError && error.code === "23505") {
@@ -24,6 +25,7 @@ export async function createStudentAction(
   _previousState: StudentActionState,
   formData: FormData,
 ): Promise<StudentActionState> {
+  await requireAuthenticatedUser();
   const values = valuesFromFormData(formData);
   const validation = validateStudentValues(values);
   if (!validation.input) return { values, fieldErrors: validation.fieldErrors, message: "Revise os campos destacados." };
@@ -44,6 +46,7 @@ export async function updateStudentAction(
   _previousState: StudentActionState,
   formData: FormData,
 ): Promise<StudentActionState> {
+  await requireAuthenticatedUser();
   const values = valuesFromFormData(formData);
   const validation = validateStudentValues(values);
   if (!validation.input) return { values, fieldErrors: validation.fieldErrors, message: "Revise os campos destacados." };
@@ -60,6 +63,7 @@ export async function updateStudentAction(
 }
 
 export async function deleteStudentAction(studentId: string, _formData: FormData): Promise<void> {
+  await requireAuthenticatedUser();
   await deleteStudent(studentId);
   revalidatePath("/students");
   redirect("/students");

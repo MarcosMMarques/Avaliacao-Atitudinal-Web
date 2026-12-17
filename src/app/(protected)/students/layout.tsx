@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import projectLogo from "../icon.jpg";
+import projectLogo from "@/app/icon.jpg";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 
 export default function StudentsLayout({
   children,
@@ -13,7 +14,7 @@ export default function StudentsLayout({
       <header
         className="border-b border-ethos-line bg-ethos-surface"
       >
-        <div className="mx-auto flex min-h-16 max-w-ethos items-center gap-ethos-3 px-ethos-4 py-ethos-2 sm:px-ethos-5 md:px-ethos-6 lg:px-ethos-8">
+        <div className="mx-auto flex min-h-16 max-w-ethos items-center justify-between gap-ethos-3 px-ethos-4 py-ethos-2 sm:px-ethos-5 md:px-ethos-6 lg:px-ethos-8">
           <Link
             href="/students"
             aria-label="Ethos — ir para a lista de estudantes"
@@ -36,6 +37,7 @@ export default function StudentsLayout({
               </span>
             </span>
           </Link>
+          <SignOutButton />
         </div>
       </header>
       {children}

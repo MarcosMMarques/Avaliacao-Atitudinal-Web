@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import Link from "next/link";
-import { StudentRow } from "../../components/students/student-row";
-import { listStudents } from "../../lib/data";
+import { StudentRow } from "@/components/students/student-row";
+import { listStudents } from "@/lib/data";
 
 export default async function StudentsPage(): Promise<ReactElement> {
   const students = await listStudents();

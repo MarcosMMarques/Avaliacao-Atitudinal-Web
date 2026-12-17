@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { DeleteStudentForm } from "../../../components/students/delete-student-form";
-import { cn } from "../../../lib/utils/cn";
-import { getStudent } from "../../../lib/data";
-import type { AlertLevel, StudentStatus } from "../../../types/domain";
+import { DeleteStudentForm } from "@/components/students/delete-student-form";
+import { getStudent } from "@/lib/data";
+import { cn } from "@/lib/utils/cn";
+import type { AlertLevel, StudentStatus } from "@/types/domain";
 import { deleteStudentAction } from "../actions";
 
 type StudentDetailsPageProps = {

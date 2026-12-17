@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
-import { StudentForm } from "../../../components/students/student-form";
-import type { StudentFormValues } from "../../../lib/validation/student";
+import { StudentForm } from "@/components/students/student-form";
+import type { StudentFormValues } from "@/lib/validation/student";
 import { createStudentAction } from "../actions";
 
 export const dynamic = "force-dynamic";

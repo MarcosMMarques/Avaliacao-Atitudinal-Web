@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { StudentForm } from "../../../../components/students/student-form";
-import { getStudent } from "../../../../lib/data";
-import type { StudentFormValues } from "../../../../lib/validation/student";
+import { StudentForm } from "@/components/students/student-form";
+import { getStudent } from "@/lib/data";
+import type { StudentFormValues } from "@/lib/validation/student";
 import { updateStudentAction } from "../../actions";
 
 type EditStudentPageProps = { readonly params: Promise<{ readonly studentId: string }> };
@@ -37,4 +37,3 @@ export default async function EditStudentPage({ params }: EditStudentPageProps) 
     </main>
   );
 }
-
